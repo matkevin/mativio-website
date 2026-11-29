@@ -92,6 +92,14 @@ Property listing grid: 3 columns on desktop, 2 on tablet, 1 on mobile. Card imag
 - **System states:** loading shimmer, empty results, offline banner (`#offline`), in-page 404.
 - **Skip link:** "Skip to content", visible on focus; it moves focus to the view's heading.
 
+## Hero legibility on small screens (27–29 Nov 2026)
+
+On short or wide small screens (landscape phones, small tablets, ≤ 833 px), the mobile hero photo can rise behind the subtitle. Two aids keep the copy at AA without changing the banner:
+- a soft radial glow in `var(--bg)` behind the copy block (`.hero>div::before`);
+- a faint text halo in `var(--bg)` on the H1 and subtitle.
+
+Both are invisible over plain background. Measured worst case: 5.35:1 (was about 1:1 at 740 × 360).
+
 ## Page background (owner-approved, 27 Nov 2026)
 
 The page sits on a subtle radial gradient from the owner's "Subtle Background Variations" board: **L4 Radial Mist** in light mode and **D4 Radial Depth** in dark mode. It replaced the L2/D2 spiral waves that shipped in PR #8.

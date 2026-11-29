@@ -645,6 +645,12 @@ header.scrolled .bar{padding-block:0;min-height:calc(var(--hdr) - 10px)}
 /* phones: form buttons keep their label on one line */
 @media(max-width:599px){.notify .row .btn{grid-column:1/-1;white-space:nowrap}}
 @media(max-width:374px){.dacts .btn{white-space:nowrap;padding:0 16px;font-size:15px}}
+/* phones: keep hero copy legible where the photo rises behind it (short or wide small screens).
+   A soft glow and halo in the page colour; invisible over plain background. */
+@media(max-width:833px){
+ .hero>div:not(.mhero):not(.shot)::before{content:"";position:absolute;inset:-28px -36px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 40% 55%,color-mix(in srgb,var(--bg) 82%,transparent) 0%,color-mix(in srgb,var(--bg) 55%,transparent) 50%,transparent 78%)}
+ .hero h1,.hero p.sub{text-shadow:0 0 2px var(--bg),0 0 10px var(--bg),0 0 22px var(--bg)}
+}
 </style>
 </head>
 <body>
