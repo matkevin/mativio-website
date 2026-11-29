@@ -1,0 +1,59 @@
+{
+  "site": "https://mativio-website.netlify.app",
+  "targets": [
+    {
+      "name": "available",
+      "label": "Best available home (any locality)",
+      "url": "https://mativio-website.netlify.app/available/",
+      "now": "Devasandra Residence"
+    },
+    {
+      "name": "available-devasandra",
+      "label": "Best available home in Devasandra",
+      "url": "https://mativio-website.netlify.app/available/devasandra/",
+      "now": "Devasandra Residence"
+    },
+    {
+      "name": "available-coffee-board",
+      "label": "Best available home in Coffee Board",
+      "url": "https://mativio-website.netlify.app/available/coffee-board/",
+      "now": "Coffee Board Residence, #674"
+    },
+    {
+      "name": "available-kempapura",
+      "label": "Best available home in Kempapura",
+      "url": "https://mativio-website.netlify.app/available/kempapura/",
+      "now": "Kempapura locality page"
+    },
+    {
+      "name": "home-devasandra",
+      "label": "Devasandra Residence",
+      "url": "https://mativio-website.netlify.app/homes/devasandra/",
+      "now": "Available now"
+    },
+    {
+      "name": "home-coffee-board",
+      "label": "Coffee Board Residence, #568",
+      "url": "https://mativio-website.netlify.app/homes/coffee-board/",
+      "now": "Currently occupied"
+    },
+    {
+      "name": "home-coffee-board-1hk",
+      "label": "Coffee Board Residence, #568 (1 HK)",
+      "url": "https://mativio-website.netlify.app/homes/coffee-board-1hk/",
+      "now": "Currently occupied"
+    },
+    {
+      "name": "home-coffee-board-674",
+      "label": "Coffee Board Residence, #674",
+      "url": "https://mativio-website.netlify.app/homes/coffee-board-674/",
+      "now": "Under construction"
+    },
+    {
+      "name": "home-kempapura",
+      "label": "Kempapura Hostel",
+      "url": "https://mativio-website.netlify.app/homes/kempapura/",
+      "now": "Currently occupied"
+    }
+  ]
+}

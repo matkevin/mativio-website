@@ -22,14 +22,15 @@ The owner (repo owner `matkevin`) approves every change that goes live. The site
 
 ## Architecture in one paragraph
 
-A static single-page site. `index.html` holds all the CSS, markup, data and vanilla JavaScript inline; there's no framework and no build step. Views are hash-routed (`#home`, `#properties`, `#p-<id>`, …) and shown or hidden with `[data-view].on`. Listing data lives in JS constants (`P`, `LOC`, `NB`, `VIEWING`, `CONTACT`). `tools/build-home-pages.mjs` generates `/homes/<id>/` share pages with Open Graph previews from `P`. Forms post to Netlify Forms. Hosting is Netlify with deploy previews per PR. Details are in `README.md`.
+A static single-page site. `index.html` holds all the CSS, markup, data and vanilla JavaScript inline; there's no framework and no build step. Views are hash-routed (`#home`, `#properties`, `#p-<id>`, …) and shown or hidden with `[data-view].on`. Listing data lives in JS constants (`P`, `LOC`, `NB`, `VIEWING`, `CONTACT`). `tools/build-home-pages.mjs` generates crawlable `/homes/<id>/` and `/localities/<id>/` pages (the site opened on that view, with SEO tags, schema.org data and pre-rendered content), always-current `/available/` links, `sitemap.xml` and QR targets; `tools/make-qr.py` makes the QR codes. Forms post to Netlify Forms. Hosting is Netlify with deploy previews per PR. Details are in `README.md`.
 
 ## Do / don't when editing
 
 - Keep everything in `index.html` unless there's a strong reason; match the existing compact code style.
 - Use the CSS tokens (`--bg`, `--card`, `--ink`, `--mute`, `--accent`, `--btn`, `--btnInk`, `--fs-hero`, `--fs-h1`, `--fs-h2`, `--fs-badge`, `--hdr`, `--side`). Don't hard-code colours or font sizes.
 - Fonts: Cormorant Garamond for headings, Manrope for body and UI. Always include a fallback (`Manrope,system-ui,sans-serif`).
-- After changing `P` (add, rename, reprice, change status), run `node tools/build-home-pages.mjs` and commit `homes/`.
+- After changing `P` or `LOC` (add, rename, reprice, change status), run `node tools/build-home-pages.mjs` and commit the generated files (`homes/`, `localities/`, `available/`, `sitemap.xml`, `robots.txt`, `qr/targets.json`). Re-run `tools/make-qr.py` only when `SITE` or the set of homes changes.
+- Asset paths start at the site root (`/assets/...`; use `A()` for media paths in data) so the same page works at `/homes/<id>/`. Don't add a `<base>` tag: it breaks the inline SVG icons.
 - New statuses must be added to `ST`, the badge CSS, the `CTA` mapping and `tools/build-home-pages.mjs`.
 - Check both themes and widths 1440, 1024, 834, 390 and 320 before asking for review (`tools/audit/measure.py`).
 - Write in plain British/Indian English (neighbourhood, colour) with ₹ amounts in Indian format (₹1,85,000).

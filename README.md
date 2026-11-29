@@ -27,7 +27,7 @@ Full journeys are in `docs/user-journeys.md`.
 |---|---|
 | Pages | One static `index.html` with inline CSS, markup and vanilla JS; hash routing (`location.hash` → `route()`), views are `<section data-view="…">` toggled with `.on` |
 | Data | JS constants in `index.html`: `CONTACT`, `P` (listings), `ST` (statuses), `CTA` (status → action), `LOC` (localities), `NB` (neighbourhood guide), `VIEWING` (bookable days and times) |
-| Share pages | `tools/build-home-pages.mjs` (Node, no dependencies) reads `P` and writes `homes/<id>/index.html` with Open Graph tags, which redirect to `/#p-<id>` |
+| Crawlable pages | `tools/build-home-pages.mjs` (Node, no dependencies) reads `P` and `LOC` from `index.html` and writes `homes/<id>/` and `localities/<id>/`. Each is a copy of the site that opens on that home or locality, with its own title, description, canonical URL, Open Graph preview, schema.org data (`RealEstateListing` with an INR monthly `Offer`, `Apartment`/`Accommodation`, `PostalAddress`, amenities, breadcrumbs) and the content pre-rendered in the HTML. It also writes `available/` links, `sitemap.xml`, `robots.txt` and `qr/targets.json` |
 | Forms | Netlify Forms: `enquiry`, `notify`, `requirement`, `contact` (hidden skeleton forms in the HTML for detection; honeypot `bot-field`; JS posts `application/x-www-form-urlencoded` to `/`) |
 | Fonts | Google Fonts: Cormorant Garamond 500/600, Manrope 400–700 (`display=swap`) |
 | 360° viewer | Pannellum 2.5.6 from cdnjs, loaded on demand only when a tour exists |
@@ -43,13 +43,19 @@ There's no backend or database yet. Phase 2 (admin) proposes Supabase; see `docs
 /
 ├── index.html                 # the whole site (styles, markup, data, scripts)
 ├── 404.html                   # Netlify's page for unknown paths
-├── homes/<id>/index.html      # generated share pages (do not hand-edit)
+├── homes/<id>/index.html      # generated: one crawlable page per home (do not hand-edit)
+├── localities/<id>/index.html # generated: one crawlable page per locality
+├── available/                 # generated: always-current links to the best available home (all, or per locality)
+├── qr/                        # generated: QR codes (SVG + PNG) and a printable sheet, qr/index.html
+├── sitemap.xml, robots.txt    # generated
+├── _headers                   # Netlify headers (test mode: X-Robots-Tag noindex)
 ├── assets/
 │   ├── logo.png               # Mativio "M" monogram (used as the first letter of the wordmark)
 │   ├── photos/                # hero, card and gallery photos (*_l light theme, *_d dark theme)
 │   └── leaves/                # botanical leaf cut-outs (transparent PNG)
 ├── tools/
-│   ├── build-home-pages.mjs   # builds homes/<id>/ share pages from P
+│   ├── build-home-pages.mjs   # builds homes/, localities/, available/, sitemap, robots, qr/targets.json
+│   ├── make-qr.py             # QR codes from qr/targets.json (pip install qrcode==8.0 pillow)
 │   └── audit/                 # Playwright responsive/a11y/regression scripts (see below)
 ├── docs/                      # handover documentation
 ├── CLAUDE.md                  # permanent instructions for Claude Code
@@ -58,7 +64,7 @@ There's no backend or database yet. Phase 2 (admin) proposes Supabase; see `docs
 
 ## Run locally
 
-No install is needed. Either open `index.html` directly, or serve the folder so `/homes/<id>/` links resolve:
+No install is needed. **Serve the folder** (asset paths start at the site root, `/assets/...`, so opening `index.html` as a file won't show images):
 
 ```bash
 python3 -m http.server 8080   # then open http://localhost:8080/#home
@@ -66,11 +72,25 @@ python3 -m http.server 8080   # then open http://localhost:8080/#home
 
 Forms only deliver on Netlify; locally the post fails and the site shows its "couldn't send" fallback, which is expected.
 
-### Rebuild share pages (after any change to `P`)
+### Rebuild the generated pages (after any change to `P` or `LOC`)
 
 ```bash
 node tools/build-home-pages.mjs
 ```
+
+Commit `homes/`, `localities/`, `available/`, `sitemap.xml`, `robots.txt` and `qr/targets.json`. Never edit those files by hand. The build replaces the `<!--SEO-->…<!--/SEO-->` block of `index.html` per page and pre-fills the `#detail` / `#locPage` section; `window.MTV_START` tells the router which view to open.
+
+### QR codes (for print, signboards, flyers and ads)
+
+```bash
+pip install qrcode==8.0 pillow
+python3 tools/make-qr.py      # after the build; writes qr/*.svg, qr/*.png and qr/index.html
+```
+
+- **Home codes** (`home-<id>`) go straight to `/homes/<id>/`. Use them on that building's board or flyer.
+- **"Best available" codes** go to `/available/` (any locality) or `/available/<locality>/`. The build points these at the best home that isn't occupied: Available now first, then Available soon / Under renovation / Under construction, then featured and newest. If none qualifies, they go to the locality page (or the full list). Use them for social posts and ads. **They never need reprinting**; just rebuild when a status changes.
+- Codes add `?utm_source=qr`, so scans can be counted once analytics is added.
+- **Don't print for real use while `SITE` is the netlify.app test domain.** Set the own domain first (below), rebuild and re-run `make-qr.py`.
 
 ### Audit and regression scripts (Python + Playwright)
 
@@ -91,8 +111,8 @@ There's no `netlify.toml`; the site is configured in the Netlify UI (confirm the
 - **Deploy previews** are built for pull requests: `deploy-preview-<PR>--mativio-website.netlify.app`. They're free; production deploys cost about 15 credits each, so ship in batches.
 - **Forms:** enable *Forms → form detection*, then redeploy once. Add email alerts under *Site configuration → Notifications → Form submission notifications* (owner to set the recipient). Not yet confirmed as done.
 - The injected Netlify badge is hidden with CSS (`#nl-badge, .nl-badge, #nl-card, .nl-card`).
-- **Test mode is hidden from search engines** in three places: `<meta name="robots" content="noindex, nofollow">` in `index.html` and `404.html`, the same tag in every `homes/<id>/` share page (`TEST_MODE` in `tools/build-home-pages.mjs`), and an `X-Robots-Tag: noindex, nofollow` header for every path in `_headers`. There's deliberately **no** `robots.txt` blocking crawlers: a blocked crawler can't read the noindex, so already-found pages could stay in results. WhatsApp and social link previews still work.
-- **Own domain:** planned (e.g. mativio.in). When it's added, update `SITE` in `tools/build-home-pages.mjs`, the `og:url`/`og:image` meta tags in `index.html`, and rebuild `homes/`.
+- **Test mode is hidden from search engines** in three places: `<meta name="robots" content="noindex, nofollow">` in `index.html` and `404.html` (generated pages copy it from `index.html`), and an `X-Robots-Tag: noindex, nofollow` header for every path in `_headers`. The generated `robots.txt` deliberately **allows** crawling: a blocked crawler can't read the noindex, so already-found pages could stay in results. WhatsApp and social link previews still work.
+- **Own domain:** planned (e.g. mativio.in). When it's added, replace `https://mativio-website.netlify.app` in `SITE` (`tools/build-home-pages.mjs`) and in the `<!--SEO-->` block of `index.html` (canonical, `og:url`, `og:image`, JSON-LD). Then run the build and `make-qr.py`. If Netlify remains the host, make the own domain primary there so the old netlify.app links redirect.
 
 ## Launch checklist (leaving test mode)
 
@@ -100,10 +120,9 @@ Do this only when the owner says the site is ready for real tenants. Batch it in
 
 1. Delete the `X-Robots-Tag` rule in `_headers` (or the whole file if nothing else is in it).
 2. Remove the `<meta name="robots" …>` line from `index.html` and `404.html`.
-3. Set `TEST_MODE = false` in `tools/build-home-pages.mjs`, then run `node tools/build-home-pages.mjs` and commit `homes/`.
-4. Add `robots.txt` (allow all, pointing to the sitemap) and `sitemap.xml` (home, properties, localities, story, contact, privacy, terms and each `/homes/<id>/`), using the final domain.
-5. If the own domain is ready, update `SITE`, the `og:url`/`og:image` tags and rebuild `homes/` first.
-6. After deploying, check a page's response headers and source for any remaining `noindex`, then submit the sitemap in Google Search Console.
+3. If the own domain is ready, switch `SITE` and the `index.html` SEO block to it (see "Own domain").
+4. Run `node tools/build-home-pages.mjs` (the generated pages pick up the change from `index.html`; `sitemap.xml` and `robots.txt` are regenerated) and `python3 tools/make-qr.py`. Commit everything.
+5. After deploying, check a page's response headers and source for any remaining `noindex`, then submit the sitemap in Google Search Console.
 
 ## Editing content (in `index.html` `<script>`)
 

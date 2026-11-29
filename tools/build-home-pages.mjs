@@ -1,50 +1,181 @@
-// Builds a shareable page for each home at /homes/<id>/ with its own link preview
-// (title, rent, photo) for WhatsApp and social apps. Visitors are taken straight to
-// the home's page on the site. Run after changing the listings in index.html:
-//   node tools/build-home-pages.mjs
+// Builds the crawlable pages and QR targets from the listings in index.html. No npm packages.
+//
+//   /homes/<id>/          one real page per home: the site itself, opened on that home, with its own
+//                         title, description, Open Graph preview, canonical URL, schema.org listing data
+//                         and the home's text/facts/photos in the HTML (for search engines without JS)
+//   /localities/<id>/     the same for each locality
+//   /available/           always points to the best currently available home (for ads and social posts)
+//   /available/<loc>/     the same within one locality (for QR codes on signboards in that area)
+//   sitemap.xml, robots.txt, qr/targets.json (read by tools/make-qr.py)
+//
+// Run after any change to P or LOC:  node tools/build-home-pages.mjs   (then commit the output)
+// Test mode: the robots noindex tag in index.html is copied into every page, so nothing here needs changing
+// at launch except SITE (when the own domain is ready).
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
 
 const SITE = "https://mativio-website.netlify.app";
-// TEST MODE: share pages carry noindex until launch. Set to false at launch, then rebuild.
-const TEST_MODE = true;
-const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-const m = html.match(/const P=(\[[\s\S]*?\n\]);/);
-if (!m) throw new Error("Could not find the listings (const P=[...]) in index.html");
-const P = Function(`"use strict";return (${m[1]})`)();
+const root = new URL("../", import.meta.url);
+const html = readFileSync(new URL("index.html", root), "utf8");
+const grab = name => {
+  const m = html.match(new RegExp(`const ${name}=(\\[[\\s\\S]*?\\n\\]);`));
+  if (!m) throw new Error(`Could not find const ${name}=[...] in index.html`);
+  return Function(`"use strict";return (${m[1]})`)();
+};
+const P = grab("P"), LOC = grab("LOC");
+if (!/<!--SEO[\s\S]*?<!--\/SEO-->/.test(html)) throw new Error("index.html is missing the <!--SEO--> … <!--/SEO--> block");
 
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const inr = n => "₹" + n.toLocaleString("en-IN");
-const status = { now: "Available now", soon: "Available soon", let: "Currently occupied", reno: "Under renovation", build: "Under construction" };
+const STATUS = { now: "Available now", soon: "Available soon", let: "Currently occupied", reno: "Under renovation", build: "Under construction" };
+const RANK = { now: 0, soon: 1, reno: 2, build: 3, let: 9 };
+const AVAIL = { now: "https://schema.org/InStock", soon: "https://schema.org/PreOrder", reno: "https://schema.org/PreOrder", build: "https://schema.org/PreOrder", let: "https://schema.org/OutOfStock" };
+const tbc = v => (v == null || v === "" ? "TBC" : v);
+const rentTxt = p => (p.rent == null ? "Price on request" : `${p.fromPrice ? "From " : ""}${inr(p.rent)} / month`);
+const photoName = x => (typeof x === "string" ? x : x.f);
+const abs = path => SITE + path;
+const photoUrl = n => `/assets/photos/${n}.jpg`;
+const locOf = p => LOC.find(l => l.name === p.name);
+const cta = p => (p.status === "now" ? { label: "Book a viewing", href: `/#visit-${p.id}` } : { label: p.status === "let" ? "Notify me" : "Register interest", href: `/#interest-${p.id}` });
+const best = list => [...list].filter(p => p.status !== "let")
+  .sort((a, b) => RANK[a.status] - RANK[b.status] || (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || String(b.listed || b.added || "").localeCompare(String(a.listed || a.added || "")))[0];
+const ld = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 
-const out = new URL("../homes/", import.meta.url);
-if (existsSync(out)) rmSync(out, { recursive: true });
-for (const p of P) {
-  const dir = new URL(`${p.id}/`, out);
-  mkdirSync(dir, { recursive: true });
-  const title = `${p.title} · ${p.bhk} · ${p.rent == null ? "Price on request" : (p.fromPrice ? "from " : "") + inr(p.rent) + "/month"}`;
-  const desc = `${p.seo ? p.seo + " " : ""}${status[p.status]} · ${p.furn}. Family-owned home, rented directly by Mativio.`;
-  const img = `${SITE}/assets/photos/${p.card[0]}.jpg`;
-  const target = `/#p-${p.id}`;
-  writeFileSync(new URL("index.html", dir), `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">${TEST_MODE ? '\n<meta name="robots" content="noindex, nofollow">' : ""}
-<title>${esc(title)} · Mativio</title>
+// one page = index.html with its SEO block replaced, a start view, and pre-rendered content in that view's section
+function page({ path, title, desc, image, start, sectionId, content, jsonld }) {
+  const url = abs(path);
+  const seo = `<!--SEO: generated by tools/build-home-pages.mjs; do not edit this file by hand-->
+<title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${SITE}/homes/${p.id}/">
+<link rel="canonical" href="${url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mativio">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${img}">
-<meta property="og:url" content="${SITE}/homes/${p.id}/">
+<meta property="og:image" content="${abs(image)}">
+<meta property="og:url" content="${url}">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="refresh" content="0; url=${target}">
-<script>location.replace(${JSON.stringify(target)})</script>
+${ld(jsonld)}
+<script>window.MTV_START=${JSON.stringify(start)}</script>
+<!--/SEO-->`;
+  const empty = `id="${sectionId}"></section>`;
+  if (!html.includes(empty)) throw new Error(`index.html has no empty section #${sectionId}`);
+  let out = html.replace(/<!--SEO[\s\S]*?<!--\/SEO-->/, () => seo).replace(empty, () => `id="${sectionId}">${content}</section>`);
+  const dir = new URL(path.slice(1), root);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(new URL("index.html", dir), out);
+}
+
+function redirect(path, target, label) {
+  const dir = new URL(path.slice(1), root);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(new URL("index.html", dir), `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>${esc(label)} · Mativio</title>
+<link rel="canonical" href="${abs(target.split("#")[0] || "/")}">
+<meta http-equiv="refresh" content="0; url=${esc(target)}">
+<script>location.replace(${JSON.stringify(target)}+(location.search||""))</script>
 </head>
-<body><p><a href="${target}">View ${esc(p.title)} on Mativio</a></p></body>
+<body><p><a href="${esc(target)}">${esc(label)}</a></p></body>
 </html>
 `);
 }
-console.log(`Built ${P.length} home pages in homes/`);
+
+// ---------- clean generated folders ----------
+for (const d of ["homes/", "localities/", "available/"]) { const u = new URL(d, root); if (existsSync(u)) rmSync(u, { recursive: true }); }
+
+// ---------- homes ----------
+for (const p of P) {
+  const path = `/homes/${p.id}/`, l = locOf(p), c = cta(p);
+  const photos = [...new Set([p.card[0], ...p.photos.map(photoName)])];
+  const addr = p.addr || p.area;
+  const pin = (addr.match(/\b(\d{6})\b/) || [])[1];
+  const beds = (p.bhk.match(/^(\d+)\s*BHK$/) || [])[1], rooms = (p.bhk.match(/^(\d+)\s*rooms?$/) || [])[1];
+  const title = `${p.title} · ${p.bhk} for rent · ${p.rent == null ? "Price on request" : (p.fromPrice ? "from " : "") + inr(p.rent) + "/month"} · Mativio`;
+  const desc = `${STATUS[p.status]}. ${p.seo || p.about}`.slice(0, 300);
+  const facts = [["Monthly rent", p.rent == null ? "Price on request" : (p.fromPrice ? "From " : "") + inr(p.rent)], ["Availability", STATUS[p.status] + (p.from ? ` from ${p.from}` : "")],
+    ["Size", p.bhk], ["Property type", p.type], ["Units", p.units], ["Bathrooms", tbc(p.baths)], ["Area", p.sqft ? `${p.sqft} sq ft` : "TBC"],
+    ["Furnishing", p.furn], ["Parking", tbc(p.parking)], ["Security deposit", p.deposit], ["Rental", "Direct from the owner"]].filter(([, v]) => v);
+  const content = `<article class="prerender">
+<p><a href="/#properties">Back to Properties</a></p>
+<h1>${esc(p.title)}</h1>
+<p>${esc(rentTxt(p))}</p>
+<p>${esc(STATUS[p.status])}</p>
+<p>${esc(addr)}${p.near ? ` · ${esc(p.near)}` : ""}</p>
+<p>${esc(p.about)}</p>
+<dl>${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+${p.amen && p.amen.length ? `<h2>Amenities</h2><ul>${p.amen.map(a => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
+<h2>Photos</h2>${photos.map((n, i) => `<img src="${photoUrl(n)}" alt="${esc(p.title)}, photo ${i + 1}" loading="lazy">`).join("")}
+<p><a href="${c.href}">${c.label}</a>${p.status === "let" ? "" : ` · <a href="/#enquire-${p.id}">Ask a question</a>`}${p.map ? ` · <a href="${esc(p.map)}">Open in Google Maps</a>` : ""}</p>
+${l ? `<p><a href="/localities/${l.id}/">About ${esc(l.name)}</a></p>` : ""}
+</article>`;
+  const offer = { "@type": "Offer", priceCurrency: "INR", availability: AVAIL[p.status], businessFunction: "http://purl.org/goodrelations/v1#LeaseOut", seller: { "@id": `${SITE}/#org` }, url: abs(path) };
+  if (p.rent != null) Object.assign(offer, { price: p.rent, priceSpecification: { "@type": "UnitPriceSpecification", price: p.rent, priceCurrency: "INR", unitCode: "MON", unitText: "month", ...(p.fromPrice ? { minPrice: p.rent } : {}) } });
+  if (p.from) offer.availabilityStarts = p.from;
+  const place = { "@type": p.type === "Hostel" ? "Accommodation" : "Apartment", name: p.title, description: p.about,
+    address: { "@type": "PostalAddress", streetAddress: addr.replace(/,?\s*Bengaluru.*$/, ""), addressLocality: "Bengaluru", addressRegion: "Karnataka", ...(pin ? { postalCode: pin } : {}), addressCountry: "IN" },
+    ...(beds ? { numberOfBedrooms: +beds } : {}), ...(rooms ? { numberOfRooms: +rooms } : {}), ...(p.sqft ? { floorSize: { "@type": "QuantitativeValue", value: p.sqft, unitCode: "FTK" } } : {}),
+    ...(p.map ? { hasMap: p.map } : {}), amenityFeature: (p.amen || []).map(a => ({ "@type": "LocationFeatureSpecification", name: a, value: true })) };
+  const crumbs = [["Home", "/"], ...(l ? [[l.name, `/localities/${l.id}/`]] : []), [p.title, path]];
+  page({ path, title, desc, image: photoUrl(p.card[0]), start: `p-${p.id}`, sectionId: "detail", content,
+    jsonld: { "@context": "https://schema.org", "@graph": [
+      { "@type": "RealEstateListing", "@id": abs(path) + "#listing", url: abs(path), name: p.title, description: p.about, image: photos.map(n => abs(photoUrl(n))),
+        ...(p.listed || p.added ? { datePosted: p.listed || p.added } : {}), offers: offer, mainEntity: place, provider: { "@id": `${SITE}/#org` } },
+      { "@type": "BreadcrumbList", itemListElement: crumbs.map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: abs(u) })) },
+      { "@type": "Organization", "@id": `${SITE}/#org`, name: "Mativio", url: SITE + "/", logo: abs("/assets/logo.png") } ] } });
+}
+
+// ---------- localities ----------
+for (const l of LOC) {
+  const path = `/localities/${l.id}/`, homes = P.filter(p => p.name === l.name);
+  const title = `Homes for rent in ${l.name}, Bengaluru · Mativio`;
+  const desc = (l.seo || l.about).slice(0, 300);
+  const content = `<article class="prerender">
+<p><a href="/#localities">All localities</a></p>
+<h1>${esc(l.name)}</h1>
+<p>${esc(l.tagline || "")}</p>
+<p>${esc(l.area)}</p>
+<p>${esc(l.about)}</p>
+${l.hl && l.hl.length ? `<h2>Ideal for</h2><ul>${l.hl.map(h => `<li>${esc(h[1])}</li>`).join("")}</ul>` : ""}
+<h2>Homes in ${esc(l.name)}</h2><ul>${homes.map(p => `<li><a href="/homes/${p.id}/">${esc(p.title)}</a> · ${esc(p.bhk)} · ${esc(rentTxt(p))} · ${esc(STATUS[p.status])}</li>`).join("")}</ul>
+</article>`;
+  page({ path, title, desc, image: photoUrl(l.img || (homes[0] && homes[0].card[0]) || "hero_light"), start: `loc-${l.id}`, sectionId: "locPage", content,
+    jsonld: { "@context": "https://schema.org", "@graph": [
+      { "@type": "CollectionPage", "@id": abs(path), url: abs(path), name: title, description: desc,
+        about: { "@type": "Place", name: `${l.name}, Bengaluru`, address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressRegion: "Karnataka", addressCountry: "IN" } },
+        mainEntity: { "@type": "ItemList", itemListElement: homes.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: abs(`/homes/${p.id}/`), name: p.title })) } },
+      { "@type": "BreadcrumbList", itemListElement: [["Home", "/"], [l.name, path]].map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: abs(u) })) } ] } });
+}
+
+// ---------- always-current "available" links ----------
+const targets = [];
+const top = best(P);
+redirect("/available/", top ? `/homes/${top.id}/` : "/#properties", top ? `${top.title} (${STATUS[top.status]})` : "Homes for rent");
+targets.push({ name: "available", label: "Best available home (any locality)", url: abs("/available/"), now: top ? top.title : "Properties list" });
+for (const l of LOC) {
+  const b = best(P.filter(p => p.name === l.name));
+  redirect(`/available/${l.id}/`, b ? `/homes/${b.id}/` : `/localities/${l.id}/`, b ? `${b.title} (${STATUS[b.status]})` : `Homes in ${l.name}`);
+  targets.push({ name: `available-${l.id}`, label: `Best available home in ${l.name}`, url: abs(`/available/${l.id}/`), now: b ? b.title : `${l.name} locality page` });
+}
+for (const p of P) targets.push({ name: `home-${p.id}`, label: p.title, url: abs(`/homes/${p.id}/`), now: STATUS[p.status] });
+mkdirSync(new URL("qr/", root), { recursive: true });
+writeFileSync(new URL("qr/targets.json", root), JSON.stringify({ site: SITE, targets }, null, 2) + "\n");
+
+// ---------- sitemap + robots ----------
+const urls = ["/", ...P.map(p => `/homes/${p.id}/`), ...LOC.map(l => `/localities/${l.id}/`)];
+writeFileSync(new URL("sitemap.xml", root), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(u => `  <url><loc>${abs(u)}</loc></url>`).join("\n")}
+</urlset>
+`);
+writeFileSync(new URL("robots.txt", root), `# Crawling is allowed so search engines can read the noindex tag while the site is in test mode.
+User-agent: *
+Allow: /
+Sitemap: ${SITE}/sitemap.xml
+`);
+
+console.log(`Built ${P.length} home pages, ${LOC.length} locality pages, ${targets.length - P.length} "available" links, sitemap.xml and qr/targets.json`);
+console.log(`/available/ -> ${top ? top.id : "properties list"}`);

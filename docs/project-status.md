@@ -8,7 +8,7 @@
 | `review/botanical` | #6 | Closed (superseded by #8) | Botanical theme, mobile menu switch, listings scaling, gallery/lightbox, time-slot picker, legal updates, neighbourhood content, exact locations, real statuses and rents, mobile pillars 2 × 2 |
 | `review/responsive-ux` | #8 | **Merged** 26 Nov 2026 (contains #6) | Responsive/accessibility audit, handover docs, `tools/audit/`, spiral-wave background, home order, tagline in footer only, drag-to-close filter sheet, scroll reveals |
 | `review/radial-backgrounds` | #9 | **Merged** 27 Nov 2026 | L4 Radial Mist / D4 Radial Depth page backgrounds (replace the spiral waves); full-bleed leaves; header tagline restored; docs refreshed after #8 |
-| **`review/test-mode-noindex`** | **#10** | **Open, current development branch** | Test mode hidden from search engines (noindex meta and `X-Robots-Tag` header); docs refreshed after #9 |
+| **`review/test-mode-noindex`** | **#10** | **Open, current development branch** (held to batch with contact details) | Test mode hidden from search engines; hero legibility on small screens; **crawlable home and locality pages with schema.org data, sitemap, always-current `/available/` links and QR codes**; docs refreshed after #9 |
 
 - Preview: https://deploy-preview-10--mativio-website.netlify.app.
 - **Merge plan (owner decides):** merge #10 when the owner approves.
@@ -46,6 +46,7 @@
   - Full-bleed leaves (PR #9): every cut-out's cropped edge sits on the screen edge at all widths.
   - Mobile congestion fixes (PR #9): status pills sit on the card photo (≤ 1199 px); the details badge is on its own line above the address (≤ 599 px); key facts are 2 × 2 (≤ 374 px). Button labels stay on one line at all phone widths.
   - Sticky phone action bar shows only while the page's own action button is off screen (PR #9).
+- **Discoverability (PR #10):** a real page per home (`/homes/<id>/`) and locality (`/localities/<id>/`) with unique titles and descriptions, canonical URLs, schema.org `RealEstateListing`/`Offer` data and pre-rendered content; `sitemap.xml`; always-current `/available/` links; print-ready QR codes (`qr/index.html`).
   - Parking shown in general terms: "Available" for apartments, "Bike parking" for the hostel (PR #9; see `docs/property-data.md`).
   - Mobile menu: the dark-mode switch sits directly under "Book a viewing" (PR #9).
   - One H1 per view; linked form errors; skip link; modal menu and filter sheet.
@@ -62,7 +63,7 @@
 4. Viewing hours and days (`VIEWING`).
 5. The name of the Coffee Board Layout park; measured distances for the neighbourhood guide.
 6. **Netlify:** enable form detection, redeploy, set the form-notification email recipient. Not confirmed as done.
-7. **Own domain** (e.g. mativio.in), then update `SITE`, the OG URLs and rebuild `homes/`.
+7. **Own domain** (e.g. mativio.in), then update `SITE` and the `index.html` SEO block, rebuild and re-run `make-qr.py`. **Needed before printing QR codes.**
 8. Approval to merge #10, and to say when the site leaves test mode for real tenants (then follow the README "Launch checklist").
 9. CCTV system brand/model (for Phase 5).
 
