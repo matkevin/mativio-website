@@ -1,16 +1,17 @@
-# Mativio — Project status (updated 27 Nov 2026)
+# Mativio — Project status (updated 29 Nov 2026)
 
 ## Branches and deployments
 
 | Branch | PR | State | Contents |
 |---|---|---|---|
-| `main` | — | **Live** at https://mativio-website.netlify.app | PRs #1–#5, #7 and #8 merged |
+| `main` | — | **Live (test mode)** at https://mativio-website.netlify.app, last merge `b6a8f68` (PR #9, 27 Nov 2026) | PRs #1–#5 and #7–#9 merged |
 | `review/botanical` | #6 | Closed (superseded by #8) | Botanical theme, mobile menu switch, listings scaling, gallery/lightbox, time-slot picker, legal updates, neighbourhood content, exact locations, real statuses and rents, mobile pillars 2 × 2 |
 | `review/responsive-ux` | #8 | **Merged** 26 Nov 2026 (contains #6) | Responsive/accessibility audit, handover docs, `tools/audit/`, spiral-wave background, home order, tagline in footer only, drag-to-close filter sheet, scroll reveals |
-| **`review/radial-backgrounds`** | **#9** | **Open, current development branch** | L4 Radial Mist / D4 Radial Depth page backgrounds (replace the spiral waves); full-bleed leaves; header tagline restored; docs refreshed after #8 |
+| `review/radial-backgrounds` | #9 | **Merged** 27 Nov 2026 | L4 Radial Mist / D4 Radial Depth page backgrounds (replace the spiral waves); full-bleed leaves; header tagline restored; docs refreshed after #8 |
+| **`review/test-mode-noindex`** | **#10** | **Open, current development branch** | Test mode hidden from search engines (noindex meta and `X-Robots-Tag` header); docs refreshed after #9 |
 
-- Preview: https://deploy-preview-9--mativio-website.netlify.app.
-- **Merge plan (owner decides):** merge #9 when the owner approves the new backgrounds.
+- Preview: https://deploy-preview-10--mativio-website.netlify.app.
+- **Merge plan (owner decides):** merge #10 when the owner approves.
 - Other branches (`claude/*`, `review/spec-alignment`, `review/batch-2`, `review/batch-3`) are already merged.
 - Ship to production in **one batch** when the owner approves (about 15 Netlify credits per production deploy).
 
@@ -24,9 +25,10 @@
 | #4 | All homes semi-furnished with parking; Privacy and Terms approved; pricing placeholders |
 | #5 | Mobile first fold: full-bleed photo hero with theme button; Netlify badge hidden |
 | #7 | Adds the `ui-ux-pro-max` Claude skill |
+| #9 | Radial Mist / Radial Depth backgrounds, full-bleed leaves, header tagline restored, mobile congestion fixes, one-line buttons, smart sticky action bar, general parking wording, menu switch placement, no footer gap |
 | #8 | Responsive UX audit, handover docs, spiral-wave backgrounds, home order (properties before pillars), white button text in light mode, tagline in footer only, drag-to-close filter sheet, scroll reveals |
 
-## Completed features (on the development branch)
+## Completed features (live on `main` unless marked)
 
 - **Brand and design:** collapsing M + ATIVIO wordmark, light/dark themes, botanical leaf cut-outs, Cormorant Garamond + Manrope, approved animations.
 - **Discovery:** home page, properties listing (search, availability chips with counts, 5 filters, 5 sorts, grid/list, paging of 9, filter persistence, empty state).
@@ -61,7 +63,7 @@
 5. The name of the Coffee Board Layout park; measured distances for the neighbourhood guide.
 6. **Netlify:** enable form detection, redeploy, set the form-notification email recipient. Not confirmed as done.
 7. **Own domain** (e.g. mativio.in), then update `SITE`, the OG URLs and rebuild `homes/`.
-8. Approval to merge #9, and to say when the site leaves test mode for real tenants.
+8. Approval to merge #10, and to say when the site leaves test mode for real tenants (then follow the README "Launch checklist").
 9. CCTV system brand/model (for Phase 5).
 
 ## Known issues and limitations
@@ -97,8 +99,8 @@
 
 ## Next suggested steps
 
-1. The owner reviews the PR #9 preview (new backgrounds) on phone, tablet and desktop.
-2. Run Lighthouse and axe on the preview and fix anything real.
-3. Fill in `CONTACT`, set up Netlify Forms notifications, then do one end-to-end test enquiry agreed with the owner.
-4. Replace placeholder media as it arrives (with responsive images).
-5. Batch-merge with approval and go live; then the own domain.
+1. **Enquiry delivery (blocking launch):** the owner enables Netlify form detection and form-notification emails. Then do one end-to-end test enquiry agreed with the owner.
+2. **Owner details:** `CONTACT` (phone, WhatsApp, email) and viewing hours (`VIEWING`).
+3. **Quality pass:** run Lighthouse and axe on the live test site, and test on a real iPhone and Android phone.
+4. **Before launch:** own domain, privacy-friendly analytics with consent, responsive images when the real photos arrive.
+5. **Launch:** follow the README "Launch checklist" (removes the test-mode noindex).

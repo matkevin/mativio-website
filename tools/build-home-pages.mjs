@@ -5,6 +5,8 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
 
 const SITE = "https://mativio-website.netlify.app";
+// TEST MODE: share pages carry noindex until launch. Set to false at launch, then rebuild.
+const TEST_MODE = true;
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const m = html.match(/const P=(\[[\s\S]*?\n\]);/);
 if (!m) throw new Error("Could not find the listings (const P=[...]) in index.html");
@@ -27,7 +29,7 @@ for (const p of P) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">${TEST_MODE ? '\n<meta name="robots" content="noindex, nofollow">' : ""}
 <title>${esc(title)} · Mativio</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${SITE}/homes/${p.id}/">

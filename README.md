@@ -4,8 +4,8 @@ Mativio, family-owned homes for rent in North Bengaluru. *Land · Living · Lega
 
 - **Live (production):** https://mativio-website.netlify.app (deploys from `main`)
 - **Repository:** https://github.com/matkevin/mativio-website
-- **Current development branch:** `review/radial-backgrounds`, PR #9, preview https://deploy-preview-9--mativio-website.netlify.app
-- **Status:** test mode; changes are reviewed on deploy previews and shipped to `main` in batches with owner approval. See `docs/project-status.md`.
+- **Current development branch:** `review/test-mode-noindex`, PR #10, preview https://deploy-preview-10--mativio-website.netlify.app
+- **Status:** test mode, hidden from search engines (see "Launch checklist"); changes are reviewed on deploy previews and shipped to `main` in batches with owner approval. See `docs/project-status.md`.
 
 Working rules for contributors and Claude Code are in **`CLAUDE.md`**.
 
@@ -91,7 +91,19 @@ There's no `netlify.toml`; the site is configured in the Netlify UI (confirm the
 - **Deploy previews** are built for pull requests: `deploy-preview-<PR>--mativio-website.netlify.app`. They're free; production deploys cost about 15 credits each, so ship in batches.
 - **Forms:** enable *Forms → form detection*, then redeploy once. Add email alerts under *Site configuration → Notifications → Form submission notifications* (owner to set the recipient). Not yet confirmed as done.
 - The injected Netlify badge is hidden with CSS (`#nl-badge, .nl-badge, #nl-card, .nl-card`).
+- **Test mode is hidden from search engines** in three places: `<meta name="robots" content="noindex, nofollow">` in `index.html` and `404.html`, the same tag in every `homes/<id>/` share page (`TEST_MODE` in `tools/build-home-pages.mjs`), and an `X-Robots-Tag: noindex, nofollow` header for every path in `_headers`. There's deliberately **no** `robots.txt` blocking crawlers: a blocked crawler can't read the noindex, so already-found pages could stay in results. WhatsApp and social link previews still work.
 - **Own domain:** planned (e.g. mativio.in). When it's added, update `SITE` in `tools/build-home-pages.mjs`, the `og:url`/`og:image` meta tags in `index.html`, and rebuild `homes/`.
+
+## Launch checklist (leaving test mode)
+
+Do this only when the owner says the site is ready for real tenants. Batch it into one production deploy.
+
+1. Delete the `X-Robots-Tag` rule in `_headers` (or the whole file if nothing else is in it).
+2. Remove the `<meta name="robots" …>` line from `index.html` and `404.html`.
+3. Set `TEST_MODE = false` in `tools/build-home-pages.mjs`, then run `node tools/build-home-pages.mjs` and commit `homes/`.
+4. Add `robots.txt` (allow all, pointing to the sitemap) and `sitemap.xml` (home, properties, localities, story, contact, privacy, terms and each `/homes/<id>/`), using the final domain.
+5. If the own domain is ready, update `SITE`, the `og:url`/`og:image` tags and rebuild `homes/` first.
+6. After deploying, check a page's response headers and source for any remaining `noindex`, then submit the sitemap in Google Search Console.
 
 ## Editing content (in `index.html` `<script>`)
 

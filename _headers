@@ -1,0 +1,4 @@
+# TEST MODE: keep every page out of search engines until launch.
+# At launch, delete this rule (see README "Launch checklist").
+/*
+  X-Robots-Tag: noindex, nofollow
