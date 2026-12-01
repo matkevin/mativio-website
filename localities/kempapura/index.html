@@ -20,13 +20,14 @@
 <script>window.MTV_START="loc-kempapura"</script>
 <!--/SEO-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
 <script>try{const t=localStorage.getItem("mativio-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 /* VOICE: warm, assured family landlord: heritage, not hype.
    IDEA: a sunlit Bengaluru residence brochure; each home a card you can hand over.
    PICTURE: real photography of leafy, golden-hour apartment blocks.
-   COLOUR and TYPE: Warm Ivory light (default) / Midnight Navy dark; Champagne Gold accent; Heritage Olive status; Cormorant Garamond + Manrope.
+   COLOUR and TYPE: Warm Ivory light (default) / Midnight Navy dark; Champagne Gold accent; Heritage Olive status; Cormorant Garamond + DM Sans.
    LAYOUT: hash-routed views: home, properties, property detail, enquiry, confirmation, story, contact. */
 :root{--navy:#142235;--gold:#C5AD83;--ivory:#F2EEE5;--olive:#454C47;
 --bgArt:radial-gradient(ellipse 62% 58% at 36% 44%,#FCFAF5 0%,rgba(252,250,245,.7) 38%,rgba(252,250,245,0) 72%),radial-gradient(ellipse 130% 110% at 40% 45%,#F7EFE3 35%,#F2E6D3 100%);--bg:#F8F5EF;--bg2:#f3e9da;--card:#FFFFFF;--ink:#142235;--mute:#525A58;--line:#e7dac6;
@@ -39,7 +40,7 @@
 --shadow:0 18px 44px rgba(0,0,0,.35);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
-body{margin:0;color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;
+body{margin:0;color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip;
 background:radial-gradient(1200px 600px at 0% 0%,var(--bg2),transparent 60%),var(--bg);min-height:100vh;transition:background-color .3s}
 h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(44px,6.4vw,84px);letter-spacing:-.01em}
@@ -56,13 +57,13 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 @media(max-width:374px){:root{--side:16px}}
 .wrap{max-width:1440px;margin:0 auto;padding:0 var(--side)}
 .mute{color:var(--mute)}
-.btn{font:600 16px Manrope,sans-serif;min-height:52px;padding:0 26px;border-radius:999px;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;background:var(--btn);color:var(--btnInk);box-shadow:0 8px 20px rgba(169,135,79,.28);transition:transform .2s,filter .2s}
+.btn{font:600 16px "DM Sans",sans-serif;min-height:52px;padding:0 26px;border-radius:999px;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;background:var(--btn);color:var(--btnInk);box-shadow:0 8px 20px rgba(169,135,79,.28);transition:transform .2s,filter .2s}
 .btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
 .btn.line{background:transparent;color:var(--ink);border:1px solid var(--accent);box-shadow:none}
 .link{font-weight:600;text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:3px;display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink)}
 .link.gold{color:var(--accent);border:0}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-.tag{font:600 13px Manrope,system-ui,sans-serif;letter-spacing:.32em;color:var(--accent);display:flex;align-items:center;gap:14px;text-transform:uppercase}
+.tag{font:600 13px "DM Sans",system-ui,sans-serif;letter-spacing:.32em;color:var(--accent);display:flex;align-items:center;gap:14px;text-transform:uppercase}
 .tag.rule::before,.tag.rule::after{content:"";width:34px;height:1px;background:currentColor}
 /* header */
 header{position:sticky;top:0;z-index:30;transition:background .5s ease,box-shadow .5s ease}
@@ -134,7 +135,7 @@ header.scrolled .word img{height:38px}
 .card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .card:hover .pic img{transform:scale(1.04)}
 .card .pic{aspect-ratio:16/10}
-.badge{position:absolute;top:16px;left:16px;font:600 14px Manrope,system-ui,sans-serif;padding:6px 14px;border-radius:999px;display:inline-flex;gap:8px;align-items:center}
+.badge{position:absolute;top:16px;left:16px;font:600 14px "DM Sans",system-ui,sans-serif;padding:6px 14px;border-radius:999px;display:inline-flex;gap:8px;align-items:center}
 .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .b-build{background:#f3e3c4;color:#6a4a12}:root[data-theme=dark] .b-build{background:#7a5a24;color:#fbefd8}
 .b-reno{background:#e6dcf0;color:#4b2d6b}:root[data-theme=dark] .b-reno{background:#5a4670;color:#f1e9fa}
@@ -174,14 +175,14 @@ footer .word{font-size:26px;color:var(--ink)}footer .word img{height:28px}
 /* list view */
 .filters{display:grid;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin:26px 0;box-shadow:var(--shadow)}
 .search{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:999px;padding:0 18px;background:var(--field)}
-.search input{flex:1;border:0;background:transparent;font:16px Manrope,system-ui,sans-serif;color:var(--ink);min-height:50px;outline:0}
+.search input{flex:1;border:0;background:transparent;font:16px "DM Sans",system-ui,sans-serif;color:var(--ink);min-height:50px;outline:0}
 .pills{display:flex;gap:10px;flex-wrap:wrap}
-.pill{font:600 14px Manrope,system-ui,sans-serif;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.pill{font:600 14px "DM Sans",system-ui,sans-serif;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .pill[aria-pressed=true]{background:var(--navy);color:var(--ivory);border-color:var(--navy)}
 :root[data-theme=dark] .pill[aria-pressed=true]{background:var(--gold);color:var(--navy);border-color:var(--gold)}
 .pill .n{opacity:.6;margin-left:4px}
 .sels{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-select,input,textarea{font:16px Manrope,system-ui,sans-serif;color:var(--ink)}
+select,input,textarea{font:16px "DM Sans",system-ui,sans-serif;color:var(--ink)}
 .sels select{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--field);padding:0 14px;cursor:pointer}
 .sels .count{margin-left:auto;font-size:14px;color:var(--mute)}
 .empty{grid-column:1/-1;text-align:center;padding:48px 20px;border:1px dashed var(--line);border-radius:24px;color:var(--mute)}
@@ -199,7 +200,7 @@ select,input,textarea{font:16px Manrope,system-ui,sans-serif;color:var(--ink)}
 .dhead{display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap}
 .dhead .rent{font-size:26px}
 .tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin:22px 0 18px}
-.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 0;font:600 15px Manrope,system-ui,sans-serif;color:var(--mute);cursor:pointer;min-height:44px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 0;font:600 15px "DM Sans",system-ui,sans-serif;color:var(--mute);cursor:pointer;min-height:44px}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
 .spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;margin:16px 0;font-size:15px}
 .spec dt{color:var(--mute)}.spec dd{margin:0 0 10px;font-weight:600}
@@ -222,7 +223,7 @@ select,input,textarea{font:16px Manrope,system-ui,sans-serif;color:var(--ink)}
 .soonph b{font:500 28px "Cormorant Garamond",serif;display:block;margin-bottom:6px}
 .soonph p{margin:0;color:#d6dbe1;font-size:15px}
 .scenes{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:3}
-.scenes button{font:600 13px Manrope,system-ui,sans-serif;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,250,243,.9);color:var(--navy);cursor:pointer}
+.scenes button{font:600 13px "DM Sans",system-ui,sans-serif;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,250,243,.9);color:var(--navy);cursor:pointer}
 .scenes button[aria-pressed=true]{background:var(--gold)}
 .notify{margin-top:22px;border:1px solid var(--line);border-radius:20px;padding:18px 20px;background:var(--card)}
 .notify b{font:500 22px "Cormorant Garamond",serif;display:block}
@@ -406,7 +407,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .pillars div{gap:16px}
 .pillars p{margin:0}
 .pillars svg.i{width:42px;height:42px;stroke-width:1.1}
-.pillars b{font:600 16px Manrope,sans-serif;margin-bottom:4px}
+.pillars b{font:600 16px "DM Sans",sans-serif;margin-bottom:4px}
 .pillars span{font-size:13.5px;line-height:1.45;display:block}
 @media(max-width:1100px){.pillars{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}.pillars div{border-left:1px solid var(--line);padding:6px 10px;flex-direction:column;text-align:center}.pillars div:first-child{border:0}.pillars span{display:none}.pillars b{font-weight:500;font-size:15px}}
 @media(max-width:599px){.pillars svg.i{width:34px;height:34px}.pillars b{font-size:13.5px;line-height:1.3}.pillars div{padding:4px 6px;gap:8px}}
@@ -513,7 +514,7 @@ html{overflow-x:clip}
 .tsp-when{font-size:14px;font-weight:600;color:var(--mute)}
 .tsp-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 @media(max-width:599px){.tsp-slots{grid-template-columns:repeat(3,minmax(0,1fr))}.tsp-nav{display:none}}
-.tsp-slot{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:600 14px Manrope,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums;transition:background .2s,border-color .2s}
+.tsp-slot{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:600 14px "DM Sans",sans-serif;cursor:pointer;font-variant-numeric:tabular-nums;transition:background .2s,border-color .2s}
 .tsp-slot:hover:not(:disabled){border-color:var(--accent)}
 .tsp-slot[aria-checked=true]{background:var(--btn);border-color:transparent;color:var(--btnInk);font-weight:700}
 .tsp-slot:disabled{cursor:not-allowed;text-decoration:line-through;color:var(--mute);background:transparent;border-color:transparent;opacity:.7}
@@ -523,7 +524,7 @@ html{overflow-x:clip}
 .fld.bad .tsp-days .tsp-day,.fld.bad .tsp-slot:not(:disabled){border-color:#c0473b}
 /* photo gallery */
 .gchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}.gchips::-webkit-scrollbar{display:none}
-.gchip{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 13px Manrope,sans-serif;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.gchip{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 13px "DM Sans",sans-serif;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
 .gchip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--ivory)}:root[data-theme=dark] .gchip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
 .ggrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .ggrid li[hidden]{display:none}
@@ -584,7 +585,7 @@ header.scrolled .bar{padding-block:0;min-height:calc(var(--hdr) - 10px)}
 /* mobile: availability chips in one swipeable row */
 @media(max-width:833px){#pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}#pills::-webkit-scrollbar{display:none}#pills .pill{flex:none}}
 /* country code picker */
-.tel select.cc{border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);font:600 16px Manrope,system-ui,sans-serif;padding:0 8px 0 12px;min-height:48px;width:auto;flex:none;max-width:110px}
+.tel select.cc{border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);font:600 16px "DM Sans",system-ui,sans-serif;padding:0 8px 0 12px;min-height:48px;width:auto;flex:none;max-width:110px}
 @media(min-width:600px){.notify .row .tel{grid-column:span 2}}.notify .tel{min-width:0}.notify .tel input{min-width:0;flex:1}
 /* detail: keep status + specs from breaking awkwardly on phones */
 .dhead .badge,.badge{white-space:nowrap}
@@ -656,6 +657,33 @@ header.scrolled .bar{padding-block:0;min-height:calc(var(--hdr) - 10px)}
 @media(max-width:833px){
  .hero>div:not(.mhero):not(.shot)::before{content:"";position:absolute;inset:-28px -36px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 40% 55%,color-mix(in srgb,var(--bg) 82%,transparent) 0%,color-mix(in srgb,var(--bg) 55%,transparent) 50%,transparent 78%)}
  .hero h1,.hero p.sub{text-shadow:0 0 2px var(--bg),0 0 10px var(--bg),0 0 22px var(--bg)}
+}
+/* listing carousel (home "Our Properties", locality "Homes in …"): same cards, 3 / 2 / 1-and-a-peek per view */
+.crsl{position:relative;--per:3;--gap:22px}
+.crsl-track{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:calc((100% - (var(--per) - 1)*var(--gap))/var(--per));gap:var(--gap)!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:8px 4px 22px!important;margin:-8px -4px -22px!important}
+.crsl-track::-webkit-scrollbar{display:none}
+.crsl-track>*{scroll-snap-align:start;min-width:0}
+.crsl-track:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:12px}
+@media(max-width:1023px){.crsl{--per:2;--gap:18px}}
+.crsl-btn{position:absolute;top:var(--crsl-y,35%);transform:translateY(-50%);z-index:4;width:48px;height:48px;border-radius:50%;border:1px solid var(--accent);background:var(--card);color:var(--accent);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(20,34,53,.16);transition:opacity .2s,transform .2s}
+.crsl-btn svg.i{width:22px;height:22px}
+.crsl-btn:hover:not([disabled]){transform:translateY(-50%) scale(1.06)}
+.crsl-btn[disabled]{opacity:.35;cursor:default}
+.crsl-prev{left:-24px}.crsl-next{right:-24px}
+.crsl-count{display:none}
+.crsl:not(.can) .crsl-bar{display:none}
+@media(max-width:599px){
+ .crsl{--per:1.22;--gap:14px}
+ .crsl-track{margin-inline:calc(-1*var(--side))!important;padding-inline:var(--side)!important;scroll-padding-inline:var(--side)}
+ .crsl-bar{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:10px}
+ .crsl-btn{position:static;transform:none;width:44px;height:44px;box-shadow:none}
+ .crsl-btn:hover:not([disabled]){transform:scale(1.06)}
+ .crsl-count{display:block;min-width:64px;text-align:center;font-size:14px;color:var(--mute)}
+}
+@media(max-width:374px){
+ .crsl{--per:1.1;--gap:12px}
+ .crsl-track .card .btn{white-space:nowrap;padding:0 14px!important;font-size:15px}
+ .hero .ctas .btn{padding:0 18px;font-size:16px;gap:10px}
 }
 </style>
 </head>
@@ -758,7 +786,8 @@ header.scrolled .bar{padding-block:0;min-height:calc(var(--hdr) - 10px)}
   </div>
   <div class="sec">
     <h2 class="ctitle">Our Properties</h2>
-    <div class="minis" id="homeGrid"></div>
+    <div class="crsl" id="homeCrsl"><div class="minis crsl-track" id="homeGrid" tabindex="0" role="region" aria-label="Our properties (scroll sideways for more)"></div>
+      <div class="crsl-bar"><button type="button" class="crsl-btn crsl-prev" aria-controls="homeGrid" aria-label="Previous homes"><svg class="i"><use href="#left"/></svg></button><span class="crsl-count" aria-hidden="true"></span><button type="button" class="crsl-btn crsl-next" aria-controls="homeGrid" aria-label="Next homes"><svg class="i"><use href="#right"/></svg></button></div></div>
     <div class="cmore"><a class="link gold" href="#properties">View all properties <svg class="i"><use href="#arrow"/></svg></a></div>
   </div>
   <div class="pillars">
@@ -1124,8 +1153,22 @@ const mini=p=>`<a class="mini" href="#p-${p.id}"><div class="mpic"><img class="o
   <div class="mb"><div class="mr"><b>${esc(p.name)}</b><span class="mpill ${p.status==="now"?"ok":""}">${p.status==="now"?"Available":p.status==="soon"?"Opening soon":p.status==="reno"?"Renovation":p.status==="build"?"Under construction":"Occupied"}</span></div>
   <div class="ms">${p.status==="now"?`${rentTxt(p)}`:`<span class="dot"></span>${avail(p)}`}</div>
   <div class="mm"><span>${p.status==="now"?esc(p.furn)+" · ":""}${esc(hint(p))}</span><span class="go">${ic("arrow")}</span></div></div></a>`;
-const HOME_MAX=6;const homeList=sortHomes(P,"rel","").slice(0,HOME_MAX);
-$("#homeGrid").innerHTML=homeList.map(mini).join("");
+/* ---- listing carousel: swipe, arrows and arrow keys; arrows only when there are more homes than fit ---- */
+const CRM=matchMedia("(prefers-reduced-motion: reduce)");
+const crslHTML=(id,label,items,cls="")=>`<div class="crsl"><div class="${cls} crsl-track" id="${id}" tabindex="0" role="region" aria-label="${label} (scroll sideways for more)">${items}</div>
+  <div class="crsl-bar"><button type="button" class="crsl-btn crsl-prev" aria-controls="${id}" aria-label="Previous homes">${ic("left")}</button><span class="crsl-count" aria-hidden="true"></span><button type="button" class="crsl-btn crsl-next" aria-controls="${id}" aria-label="Next homes">${ic("right")}</button></div></div>`;
+const crsl=root=>{const tr=root.querySelector(".crsl-track"),pv=root.querySelector(".crsl-prev"),nx=root.querySelector(".crsl-next"),ct=root.querySelector(".crsl-count");
+  const kids=()=>[...tr.children],step=()=>{const a=kids();return a.length>1?a[1].offsetLeft-a[0].offsetLeft:tr.clientWidth||1};
+  const upd=()=>{const max=tr.scrollWidth-tr.clientWidth,n=kids().length,s=step();root.classList.toggle("can",max>4);pv.disabled=tr.scrollLeft<=4;nx.disabled=tr.scrollLeft>=max-4;
+    const first=Math.min(n,Math.round(tr.scrollLeft/s)+1),per=Math.max(1,Math.round(tr.clientWidth/s)),last=Math.min(n,first+per-1);ct.textContent=per>1?`${first}–${last} of ${n}`:`${first} of ${n}`;
+    const pic=tr.querySelector(".mpic,.pic");if(pic)root.style.setProperty("--crsl-y",pic.offsetTop+pic.offsetHeight/2+"px")};
+  const go=d=>{const s=step(),per=Math.max(1,Math.round(tr.clientWidth/s));tr.scrollBy({left:d*s*per,behavior:CRM.matches?"auto":"smooth"})};
+  pv.onclick=()=>go(-1);nx.onclick=()=>go(1);
+  tr.addEventListener("keydown",e=>{if(e.target!==tr)return;if(e.key==="ArrowRight"){go(1);e.preventDefault()}else if(e.key==="ArrowLeft"){go(-1);e.preventDefault()}});
+  let raf=0;tr.addEventListener("scroll",()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(upd)},{passive:true});
+  if("ResizeObserver" in window)new ResizeObserver(upd).observe(tr);addEventListener("load",upd);upd()};
+const HOME_MAX=12;const homeList=sortHomes(P,"rel","").slice(0,HOME_MAX);
+$("#homeGrid").innerHTML=homeList.map(mini).join("");crsl($("#homeCrsl"));
 $(".cmore .link").firstChild.textContent=P.length>HOME_MAX?`View all ${P.length} properties `:"View all properties ";
 
 /* localities */
@@ -1182,8 +1225,9 @@ function locality(l){
   <div class="shead"><h2>Explore the neighbourhood</h2></div>
   ${nbHTML(l.id)}
   <div class="shead" style="margin-top:40px"><h2>Homes in ${esc(l.name)}</h2></div>
-  <div class="grid">${homes.map(card).join("")||`<div class="empty">No homes listed here right now.</div>`}</div>
+  ${homes.length?crslHTML("locGrid",`Homes in ${esc(l.name)}`,homes.map(card).join(""),"grid"):`<div class="grid"><div class="empty">No homes listed here right now.</div></div>`}
   <div class="dacts"><a class="btn line" href="#properties" data-alert="${esc(l.name)}">${ic("bell")}Get alerts for ${esc(l.name)}</a></div>`;
+  const lc=$("#locPage .crsl");if(lc)crsl(lc);
 }
 document.addEventListener("click",e=>{const a=e.target.closest("[data-alert]");if(!a)return;const n=a.dataset.alert;setTimeout(()=>{$("#rLoc").value=n;$("#rForm").scrollIntoView({behavior:"smooth",block:"start"});$("#rName").focus({preventScroll:true})},60)});
 

@@ -29,7 +29,7 @@ Full journeys are in `docs/user-journeys.md`.
 | Data | JS constants in `index.html`: `CONTACT`, `P` (listings), `ST` (statuses), `CTA` (status → action), `LOC` (localities), `NB` (neighbourhood guide), `VIEWING` (bookable days and times) |
 | Crawlable pages | `tools/build-home-pages.mjs` (Node, no dependencies) reads `P` and `LOC` from `index.html` and writes `homes/<id>/` and `localities/<id>/`. Each is a copy of the site that opens on that home or locality, with its own title, description, canonical URL, Open Graph preview, schema.org data (`RealEstateListing` with an INR monthly `Offer`, `Apartment`/`Accommodation`, `PostalAddress`, amenities, breadcrumbs) and the content pre-rendered in the HTML. It also writes `available/` links, `sitemap.xml`, `robots.txt` and `qr/targets.json` |
 | Forms | Netlify Forms: `enquiry`, `notify`, `requirement`, `contact` (hidden skeleton forms in the HTML for detection; honeypot `bot-field`; JS posts `application/x-www-form-urlencoded` to `/`) |
-| Fonts | Google Fonts: Cormorant Garamond 500/600, Manrope 400–700 (`display=swap`) |
+| Fonts | Google Fonts: Cormorant Garamond 500/600, DM Sans 400–700 (`display=swap`, preconnect to fonts.googleapis.com and fonts.gstatic.com) |
 | 360° viewer | Pannellum 2.5.6 from cdnjs, loaded on demand only when a tour exists |
 | Maps | Google Maps short links per home (`p.map`); no embedded map API |
 | Hosting | Netlify, production branch `main`, deploy previews for PRs |

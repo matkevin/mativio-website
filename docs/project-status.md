@@ -8,7 +8,7 @@
 | `review/botanical` | #6 | Closed (superseded by #8) | Botanical theme, mobile menu switch, listings scaling, gallery/lightbox, time-slot picker, legal updates, neighbourhood content, exact locations, real statuses and rents, mobile pillars 2 × 2 |
 | `review/responsive-ux` | #8 | **Merged** 26 Nov 2026 (contains #6) | Responsive/accessibility audit, handover docs, `tools/audit/`, spiral-wave background, home order, tagline in footer only, drag-to-close filter sheet, scroll reveals |
 | `review/radial-backgrounds` | #9 | **Merged** 27 Nov 2026 | L4 Radial Mist / D4 Radial Depth page backgrounds (replace the spiral waves); full-bleed leaves; header tagline restored; docs refreshed after #8 |
-| **`review/test-mode-noindex`** | **#10** | **Open, current development branch** (held to batch with contact details) | Test mode hidden from search engines; hero legibility on small screens; **crawlable home and locality pages with schema.org data, sitemap, always-current `/available/` links and QR codes**; docs refreshed after #9 |
+| **`review/test-mode-noindex`** | **#10** | **Open, current development branch** (held to batch with contact details) | Test mode hidden from search engines; hero legibility on small screens; **crawlable home and locality pages with schema.org data, sitemap, always-current `/available/` links and QR codes**; DM Sans; listing carousels; docs refreshed after #9 |
 
 - Preview: https://deploy-preview-10--mativio-website.netlify.app.
 - **Merge plan (owner decides):** merge #10 when the owner approves.
@@ -30,7 +30,7 @@
 
 ## Completed features (live on `main` unless marked)
 
-- **Brand and design:** collapsing M + ATIVIO wordmark, light/dark themes, botanical leaf cut-outs, Cormorant Garamond + Manrope, approved animations.
+- **Brand and design:** collapsing M + ATIVIO wordmark, light/dark themes, botanical leaf cut-outs, Cormorant Garamond + DM Sans (DM Sans from PR #10), approved animations.
 - **Discovery:** home page, properties listing (search, availability chips with counts, 5 filters, 5 sorts, grid/list, paging of 9, filter persistence, empty state).
 - **Details:** gallery and lightbox, tabs (Overview, Photos, 360°, Video, Location, Neighbourhood), status-based actions, sticky mobile CTA.
 - **Conversion:** book a viewing (in person or video, day and slot in IST, review step, reference `MTV-xxxx`), ask a question, notify me / register interest, requirement alerts, contact form. All four are Netlify Forms with a honeypot.
@@ -47,6 +47,7 @@
   - Mobile congestion fixes (PR #9): status pills sit on the card photo (≤ 1199 px); the details badge is on its own line above the address (≤ 599 px); key facts are 2 × 2 (≤ 374 px). Button labels stay on one line at all phone widths.
   - Sticky phone action bar shows only while the page's own action button is off screen (PR #9).
 - **Discoverability (PR #10):** a real page per home (`/homes/<id>/`) and locality (`/localities/<id>/`) with unique titles and descriptions, canonical URLs, schema.org `RealEstateListing`/`Offer` data and pre-rendered content; `sitemap.xml`; always-current `/available/` links; print-ready QR codes (`qr/index.html`).
+- **Typography and listings (PR #10):** DM Sans replaces Manrope for body and UI. "Our Properties" on the home page and "Homes in…" on locality pages are carousels at all viewports (the Properties page stays a searchable grid).
   - Parking shown in general terms: "Available" for apartments, "Bike parking" for the hostel (PR #9; see `docs/property-data.md`).
   - Mobile menu: the dark-mode switch sits directly under "Book a viewing" (PR #9).
   - One H1 per view; linked form errors; skip link; modal menu and filter sheet.
@@ -72,7 +73,7 @@
 - Lighthouse and axe-core haven't been run (they couldn't be installed in the cloud sandbox). Run them on the live site or the current PR preview.
 - No real screen-reader or 200% zoom pass yet; no physical-device testing.
 - Images are low-resolution placeholders with no `srcset`/WebP (the hero is 850 px wide but displayed at about 940 px). Fix when the real photos arrive (responsive sizes, WebP/AVIF, width/height attributes).
-- Google Fonts: no `preconnect` to `fonts.gstatic.com`; consider self-hosting.
+- Google Fonts: consider self-hosting (preconnect added in PR #10).
 - Footer links are 41 px wide (they pass AA's 24 px but are under the brief's 44 px).
 - Status-badge colours are set directly rather than via tokens.
 - The local `main` ref in old clones may be stale; always `git fetch` first.
@@ -85,7 +86,7 @@
 |---|---|---|
 | Netlify | Hosting, deploy previews, Forms | Production from `main`; previews per PR; about 15 credits per production deploy |
 | GitHub `matkevin/mativio-website` | Source, PRs | Use the REST API for PRs in Claude Code cloud (GraphQL blocked) |
-| Google Fonts | Cormorant Garamond, Manrope | `display=swap`; fallbacks set |
+| Google Fonts | Cormorant Garamond, DM Sans | `display=swap`; fallbacks set; preconnect to both font hosts |
 | Pannellum 2.5.6 (cdnjs) | 360° viewer | Loaded only when a tour exists |
 | Google Maps short links | Location buttons | No API key |
 | Node (any recent) | `tools/build-home-pages.mjs` | No npm packages |

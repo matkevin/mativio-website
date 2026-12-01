@@ -37,9 +37,9 @@ Status colours: Available now = olive; Available soon = gold; Currently occupied
 | Role | Typeface | Notes |
 |---|---|---|
 | Editorial headings (H1–H3, wordmark) | **Cormorant Garamond** 500/600 | Close to the logo lettering. No italics, no thin weights |
-| Body and UI (text, buttons, forms, labels) | **Manrope** 400–700 | Always with a fallback: `Manrope,system-ui,sans-serif` |
+| Body and UI (text, buttons, forms, labels) | **DM Sans** 400–700 (variable, optical size 9–40) | Always with a fallback: `"DM Sans",system-ui,sans-serif` (quoted, because of the space) |
 
-The first brand draft suggested Jost for body text; it was replaced by Manrope per the UI/UX board. Don't reintroduce Jost.
+The first brand draft suggested Jost for body text; it was replaced by Manrope per the UI/UX board, then by **DM Sans** (owner's choice, 1 Dec 2026). Don't reintroduce Jost or Manrope.
 
 ## Imagery
 

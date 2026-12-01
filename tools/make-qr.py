@@ -53,7 +53,7 @@ test = "netlify.app" in data["site"]
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>Mativio QR codes</title>
 <style>
-body{{font:15px/1.5 Manrope,system-ui,sans-serif;color:{NAVY};background:#fff;margin:24px}}
+body{{font:15px/1.5 "DM Sans",system-ui,sans-serif;color:{NAVY};background:#fff;margin:24px}}
 h1{{font:500 32px "Cormorant Garamond",Georgia,serif;margin:0 0 6px}}
 .warn{{background:#fff4dc;border:1px solid #e3c79d;border-radius:10px;padding:10px 14px;max-width:70ch}}
 main{{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;margin-top:20px}}

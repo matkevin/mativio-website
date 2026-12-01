@@ -52,7 +52,7 @@ All badges pass AA (5.5–6.9:1).
 | `--fs-badge` | 12 px | | |
 | Eyebrow `.tag` | 12–13 px, 600, letter-spacing .3em, uppercase | | |
 
-Headings use Cormorant Garamond 500, line-height 1.05, `text-wrap: balance`. Body and UI use Manrope with a system fallback. Each view has **exactly one H1**.
+Headings use Cormorant Garamond 500, line-height 1.05, `text-wrap: balance`. Body and UI use DM Sans (`"DM Sans",system-ui,sans-serif`; owner's choice, 1 Dec 2026, replacing Manrope). Each view has **exactly one H1**.
 
 ## Breakpoints and layout
 
@@ -80,6 +80,14 @@ Property listing grid: 3 columns on desktop, 2 on tablet, 1 on mobile. Card imag
 - **Button labels never wrap on phones:** the Our Story "Get to know us" button uses tighter padding (≤ 599 px: `0 20px`; ≤ 374 px: `0 16px`, 15 px text). The notify-form button takes its own full-width row (≤ 599 px). Action-row buttons (`.dacts`) tighten at ≤ 374 px. Check with a wrap scan at 430/390/360/320 when adding buttons.
 - **Property details header (phones ≤ 599 px):** the status badge sits on its own line above the address instead of beside it. **≤ 374 px:** the four key facts become a 2 × 2 grid.
 - **Sticky phone action bar (`#mcta`, ≤ 599 px, property details):** rent and the status action ("Book a viewing" / "Register interest" / "Notify me"). An IntersectionObserver (`watchCTA()`) watches the in-page buttons marked `data-pcta`: the main action button and, for homes that aren't available, the notify form's submit button. The bar slides out (`.off`: `translateY(110%)`, then `visibility:hidden`, `inert`, `aria-hidden`) while any of them is on screen, and slides back in once they're all off screen. It works from the real viewport height, so short and tall phones behave correctly. Mark any new in-page equivalent of the bar's action with `data-pcta`. Room for the bar is reserved **only while it shows** (`body.cta-on`), as navy space at the end of the footer (`footer::after`), so the page never ends in an empty gap.
+- **Listing carousel (`.crsl`, `crslHTML()` + `crsl()`):** the home page's "Our Properties" (up to `HOME_MAX` = 12 homes) and each locality's "Homes in…" list. The cards are unchanged, in a horizontal scroll-snap track:
+  - 3 per view on desktop, 2 below 1024 px, about 1.2 below 600 px (the next card peeks in) and 1.1 below 375 px;
+  - **≥ 600 px:** round arrow buttons (48 px, accent border) sit on the card photos' midline at the track edges. They dim at the ends;
+  - **< 600 px:** the arrows (44 px) and a "1 of 5" counter sit below;
+  - the arrows and counter only appear when there are more homes than fit (`.crsl.can`);
+  - swipe, the arrow buttons, and ←/→ on the focused track all work; it respects reduced motion.
+
+  The Properties page is **not** a carousel: it's search results with filters, list view and "Show more" paging, which scale better as a grid. To change that, wrap `#listGrid` with `crslHTML()` / `crsl()`.
 - **Header:** sticky; becomes translucent with blur and a hairline on scroll; the wordmark folds (see Animations).
 - **Mobile menu (`#drawer`):** full-screen navy dialog (`role=dialog`, `aria-modal`) with links, "Book a viewing" and a dark-mode switch placed **directly under the last link** (no gap; owner feedback, 27 Nov 2026). Focus moves in and is trapped; Esc and the close button restore focus.
 - **Filters:** a search field; availability chips; selects for Locality, Type, Size, Furnishing, Budget and Sort; a result count; a grid/list toggle. On mobile the selects live in a **drag-to-close bottom sheet** (`#sheet`, which becomes a dialog when open) with Reset and Show, and the "Filters" button shows the active count. The sheet opens at **half** height (55% of the screen, at least 320 px, with Reset and Show always visible). Dragging the handle or header up snaps it to **full** (86%); a fast or long drag down closes it. The handle (`#fGrab`) is a button, so Enter or a tap toggles half/full. Esc, the close button, the scrim and Show also close it. It was inspired by 21st.dev "Drawer" (wensity) and written in vanilla JS.
