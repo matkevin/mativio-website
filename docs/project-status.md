@@ -65,11 +65,12 @@
 4. Viewing hours and days (`VIEWING`).
 5. The name of the Coffee Board Layout park; measured distances for the neighbourhood guide.
 6. **Enquiry delivery:**
-   - **Supabase:** checked on 2 Dec 2026 through the Management API.
-     - Project `Mativio-MK`, region **ap-southeast-1 (Singapore)**, Postgres 17, healthy.
-     - `public.enquiries` is **live**: migration `20261202120000` applied, RLS on, insert-only policy, 16 insertable form columns, no public read/update/delete, throttle trigger on, 0 rows.
-     - The publishable key `caludemativio` is in `SUPA.key` (PR #10).
-     - Open: the owner may move to Mumbai (`ap-south-1`) while the project is empty (optional; the Privacy Policy already allows storage outside India). Email alerts for new enquiries (e.g. Resend) aren't set up yet, so check the Table Editor until they are.
+   - **Supabase:** moved to India on 2 Dec 2026 at the owner's request (Supabase has no Bengaluru region).
+     - New project `Mativio-Mumbai` (`ctzlfdfshdbhkydmwuss`), **ap-south-1 (Mumbai)**, Postgres 17, free plan.
+     - The enquiries migration is applied and recorded as `20261202120000`. Verified: RLS on, insert-only policy, 16 form columns, no public read/update/delete (REST read and update refused), throttle on, 0 rows.
+     - The site's `SUPA` points here with the project's default publishable key.
+     - **Owner to do:** connect Supabase's GitHub integration to `Mativio-Mumbai`, and pause or delete the old empty Singapore project `Mativio-MK` (`fbfyatqtpywmahsojhgk`).
+     - Email alerts for new enquiries (e.g. Resend) aren't set up yet.
    - **Netlify Forms (fallback):** notifications enabled by the owner on 1 Dec; form detection to be confirmed after the next deploy.
 7. **Own domain** (e.g. mativio.in), then update `SITE` and the `index.html` SEO block, rebuild and re-run `make-qr.py`. **Needed before printing QR codes.**
 8. Approval to merge #10, and to say when the site leaves test mode for real tenants (then follow the README "Launch checklist").
