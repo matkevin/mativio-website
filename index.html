@@ -1423,7 +1423,7 @@ const phoneOf=(ccSel,inSel)=>{const raw=$(inSel).value.trim();let cc=$(ccSel).va
   const ok=cc==="+91"?/^[6-9]\d{9}$/.test(d):/^\d{6,14}$/.test(d);return{ok,value:cc+" "+d}};
 /* ---- where enquiries go: Supabase (table public.enquiries, insert-only for the public key), else Netlify Forms ----
    SUPA.key is the project's PUBLISHABLE (anon) key, which is safe in the page by design. Never put the secret/service_role key here. */
-const SUPA={url:"https://fbfyatqtpywmahsojhgk.supabase.co",key:""};
+const SUPA={url:"https://fbfyatqtpywmahsojhgk.supabase.co",key:"sb_publishable_hxDr0UMYXnRGjgKgKEM3tQ_z1GDx3fR"};
 const SUPA_COLS=["home","ref","kind","viewing_type","slot","name","phone","email","message","locality","size","budget","move_in"];
 const toSupa=async(form,data)=>{if(!SUPA.url||!SUPA.key)return false;const row={form,page:(location.pathname+location.hash).slice(0,300)};
   for(const k of SUPA_COLS)if(data[k]!=null&&data[k]!=="")row[k]=String(data[k]);if(data.date)row.viewing_date=String(data.date);

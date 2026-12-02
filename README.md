@@ -108,7 +108,8 @@ The scripts block Google Fonts, so screenshots use fallback fonts; computed size
 
 ## Supabase (enquiries database)
 
-- **Project:** `fbfyatqtpywmahsojhgk` (`https://fbfyatqtpywmahsojhgk.supabase.co`), linked to this repo through Supabase's GitHub integration.
+- **Project:** `fbfyatqtpywmahsojhgk` (`https://fbfyatqtpywmahsojhgk.supabase.co`), linked to this repo through Supabase's GitHub integration. Name `Mativio-MK`, region ap-southeast-1 (Singapore), Postgres 17. Its `main` branch follows git `main`.
+- **Preview deploys write to the same live project.** A form submitted on a deploy preview creates a real row, so mark test rows as `spam` or delete them in the dashboard.
 - **CLI:** `npm install`, then `npx supabase --version`. Link once with `npx supabase login` and `npx supabase link --project-ref fbfyatqtpywmahsojhgk`. Then `npx supabase migration new <name>` creates a migration and `npx supabase db diff` / `db lint` check changes. Never commit `supabase/.temp` or `.env` files; both are git-ignored.
 - **Schema lives in `supabase/migrations/`.** It's reviewed in PRs like everything else. **When a PR with a migration is merged into `main`, the integration applies it to the live Supabase project**, so treat migrations as production changes.
 - **`public.enquiries`:** one row per website form submission (`form` = `enquiry` / `notify` / `requirement` / `contact`), with `status` new → contacted → viewing_booked → closed / spam.
