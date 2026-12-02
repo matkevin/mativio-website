@@ -33,7 +33,7 @@ Full journeys are in `docs/user-journeys.md`.
 | 360° viewer | Pannellum 2.5.6 from cdnjs, loaded on demand only when a tour exists |
 | Maps | Google Maps short links per home (`p.map`); no embedded map API |
 | Hosting | Netlify, production branch `main`, deploy previews for PRs |
-| Build | None. No package.json, no bundler |
+| Build | None for the site (no bundler). `package.json` holds **tooling only**: the `supabase` CLI (dev) and `@supabase/supabase-js` (for scripts and future server-side code; the page itself calls Supabase with `fetch`). `netlify.toml` sets `NPM_FLAGS=--omit=dev`, so deploys don't download the CLI |
 
 There's no backend or database yet. Phase 2 (admin) proposes Supabase; see `docs/product-roadmap.md`.
 
@@ -58,6 +58,9 @@ There's no backend or database yet. Phase 2 (admin) proposes Supabase; see `docs
 │   ├── make-qr.py             # QR codes from qr/targets.json (pip install qrcode==8.0 pillow)
 │   └── audit/                 # Playwright responsive/a11y/regression scripts (see below)
 ├── docs/                      # handover documentation
+├── supabase/                  # Supabase project: config.jsonc (from `supabase init`) and migrations/ (applied to the live project on merge to main)
+├── package.json               # tooling only (supabase CLI, supabase-js); `npm install` to use
+├── netlify.toml               # NPM_FLAGS=--omit=dev (the site itself has no build)
 ├── CLAUDE.md                  # permanent instructions for Claude Code
 └── .claude/skills/ui-ux-pro-max/  # Claude skill (on main via PR #7; not yet on review branches)
 ```
@@ -106,6 +109,7 @@ The scripts block Google Fonts, so screenshots use fallback fonts; computed size
 ## Supabase (enquiries database)
 
 - **Project:** `fbfyatqtpywmahsojhgk` (`https://fbfyatqtpywmahsojhgk.supabase.co`), linked to this repo through Supabase's GitHub integration.
+- **CLI:** `npm install`, then `npx supabase --version`. Link once with `npx supabase login` and `npx supabase link --project-ref fbfyatqtpywmahsojhgk`. Then `npx supabase migration new <name>` creates a migration and `npx supabase db diff` / `db lint` check changes. Never commit `supabase/.temp` or `.env` files; both are git-ignored.
 - **Schema lives in `supabase/migrations/`.** It's reviewed in PRs like everything else. **When a PR with a migration is merged into `main`, the integration applies it to the live Supabase project**, so treat migrations as production changes.
 - **`public.enquiries`:** one row per website form submission (`form` = `enquiry` / `notify` / `requirement` / `contact`), with `status` new → contacted → viewing_booked → closed / spam.
   - RLS is on. The public key may **insert only**, and only the form columns.

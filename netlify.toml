@@ -1,0 +1,5 @@
+# Netlify settings kept in the repo. The publish folder and other site settings stay in the Netlify UI.
+# package.json exists only for tooling (the Supabase CLI and supabase-js for scripts). The site has no
+# build step, so Netlify must not download dev tools on every deploy.
+[build.environment]
+  NPM_FLAGS = "--omit=dev"
