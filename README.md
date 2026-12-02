@@ -132,6 +132,7 @@ Do this only when the owner says the site is ready for real tenants. Batch it in
 - **`NB`**: neighbourhood guide by locality (owner's verified master list; **no distances** until measured).
 - **`VIEWING`**: `days` ahead (14), `closed` weekdays (0 = Sunday), `times` (24 h), `taken` slots (`"YYYY-MM-DD HH:MM"`), `zone` (IST).
 - Photos: put JPGs in `assets/photos/` and refer to them without `.jpg`.
+- **`PHOTO_WHOLE`** (next to `ph()`): photo names that must be shown **whole** instead of cropped to the frame, for architect's renders, elevations, floor-plan-like images, or tall or square shots. Example: `["cof674","cof674_wide"]`. The empty sides continue the photo's own edge colours, so the frame keeps its size and the grid stays even. Normal camera photos look best cropped, so leave them out.
 
 ## Routes (hash links)
 

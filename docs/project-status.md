@@ -47,7 +47,7 @@
   - Mobile congestion fixes (PR #9): status pills sit on the card photo (≤ 1199 px); the details badge is on its own line above the address (≤ 599 px); key facts are 2 × 2 (≤ 374 px). Button labels stay on one line at all phone widths.
   - Sticky phone action bar shows only while the page's own action button is off screen (PR #9).
 - **Discoverability (PR #10):** a real page per home (`/homes/<id>/`) and locality (`/localities/<id>/`) with unique titles and descriptions, canonical URLs, schema.org `RealEstateListing`/`Offer` data and pre-rendered content; `sitemap.xml`; always-current `/available/` links; print-ready QR codes (`qr/index.html`).
-- **Typography and listings (PR #10):** DM Sans replaces Manrope for body and UI. "Our Properties" on the home page and "Homes in…" on locality pages are carousels at all viewports (the Properties page stays a searchable grid).
+- **Typography and listings (PR #10):** DM Sans replaces Manrope for body and UI. "Our Properties" on the home page and "Homes in…" on locality pages are carousels at all viewports (the Properties page stays a searchable grid). Listed photos (`PHOTO_WHOLE`, for example the #674 renders) are shown whole instead of cropped.
   - Parking shown in general terms: "Available" for apartments, "Bike parking" for the hostel (PR #9; see `docs/property-data.md`).
   - Mobile menu: the dark-mode switch sits directly under "Book a viewing" (PR #9).
   - One H1 per view; linked form errors; skip link; modal menu and filter sheet.

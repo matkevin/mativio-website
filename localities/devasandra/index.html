@@ -685,6 +685,8 @@ header.scrolled .bar{padding-block:0;min-height:calc(var(--hdr) - 10px)}
  .crsl-track .card .btn{white-space:nowrap;padding:0 14px!important;font-size:15px}
  .hero .ctas .btn{padding:0 18px;font-size:16px;gap:10px}
 }
+/* photos listed in PHOTO_WHOLE: show the whole picture; JS extends its edge colours into the empty sides */
+img[data-whole]{object-fit:contain!important;background:var(--line)}
 </style>
 </head>
 <body>
@@ -1074,6 +1076,17 @@ const P=[
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ph=n=>`/assets/photos/${n}.jpg`;
+/* photos shown WHOLE instead of cropped to the frame (renders, tall or square shots): list the photo names here.
+   The empty sides continue the photo's own edge colours, row by row, so sky meets sky and trees meet trees. */
+const PHOTO_WHOLE=["cof674","cof674_wide"];
+const wh=src=>PHOTO_WHOLE.some(n=>String(src).endsWith("/"+n+".jpg"))?" data-whole":"";
+const FILL={};
+const fillOf=(img,tall)=>{try{const iw=img.naturalWidth,ih=img.naturalHeight,N=14,c=document.createElement("canvas"),x=c.getContext("2d");
+  if(tall){c.width=2;c.height=N;x.drawImage(img,0,0,iw*.04,ih,0,0,1,N);x.drawImage(img,iw*.96,0,iw*.04,ih,1,0,1,N)}
+  else{c.width=N;c.height=2;x.drawImage(img,0,0,iw,ih*.04,0,0,N,1);x.drawImage(img,0,ih*.96,iw,ih*.04,0,1,N,1)}
+  return `url(${c.toDataURL()}) 0 0/100% 100% no-repeat`}catch(e){return ""}};
+const paintWhole=img=>{if(!img.hasAttribute("data-whole")||!img.naturalWidth)return;const R=img.getBoundingClientRect(),tall=!R.height||img.naturalWidth/img.naturalHeight<R.width/R.height,k=(img.currentSrc||img.src)+tall;img.style.background=FILL[k]??(FILL[k]=fillOf(img,tall))};
+document.addEventListener("load",e=>{if(e.target.tagName==="IMG")paintWhole(e.target)},true);
 /* media paths entered as "assets/..." work from any page (e.g. /homes/<id>/) */
 const A=u=>u&&!/^(\/|[a-z]+:)/i.test(u)?"/"+u:u;
 const inr=n=>"₹"+n.toLocaleString("en-IN");
@@ -1123,7 +1136,7 @@ dr.addEventListener("click",e=>{if(e.target.closest("a"))closeDr()});
 /* cards */
 document.addEventListener("load",e=>{const t=e.target;if(t.tagName==="IMG"){const b=t.closest(".pic,.ltile,.shot,.gal");if(b)b.style.animation="none"}},true);
 const card=p=>{const c=CTA(p);return `<article class="card">
-  <a class="pic" href="#p-${p.id}" aria-label="${esc(p.title)}"><img class="only-l" src="${ph(p.card[0])}" alt="${esc(p.title)}" loading="lazy"><img class="only-d" src="${ph(p.card[1])}" alt="" loading="lazy"></a>
+  <a class="pic" href="#p-${p.id}" aria-label="${esc(p.title)}"><img class="only-l" src="${ph(p.card[0])}"${wh(ph(p.card[0]))} alt="${esc(p.title)}" loading="lazy"><img class="only-d" src="${ph(p.card[1])}"${wh(ph(p.card[1]))} alt="" loading="lazy"></a>
   <div class="body">
     <div class="crow"><span class="badge inline ${ST[p.status][1]}">${p.status==="soon"&&p.from?"Available "+fdate(p.from):ST[p.status][0]}</span><span class="mute">${esc(p.furn)}</span></div>
     <h3><a href="#p-${p.id}">${esc(p.title)}</a></h3>
@@ -1149,7 +1162,7 @@ function sortHomes(L,how,q){
   return [...L].sort(by);
 }
 const hint=p=>p.hint||(p.type==="Hostel Residence"?"Hostel accommodation":`${p.bhk} ${p.type.toLowerCase()}`);
-const mini=p=>`<a class="mini" href="#p-${p.id}"><div class="mpic"><img class="only-l" src="${ph(p.card[0])}" alt="${esc(p.title)}" loading="lazy"><img class="only-d" src="${ph(p.card[1])}" alt="" loading="lazy"></div>
+const mini=p=>`<a class="mini" href="#p-${p.id}"><div class="mpic"><img class="only-l" src="${ph(p.card[0])}"${wh(ph(p.card[0]))} alt="${esc(p.title)}" loading="lazy"><img class="only-d" src="${ph(p.card[1])}"${wh(ph(p.card[1]))} alt="" loading="lazy"></div>
   <div class="mb"><div class="mr"><b>${esc(p.name)}</b><span class="mpill ${p.status==="now"?"ok":""}">${p.status==="now"?"Available":p.status==="soon"?"Opening soon":p.status==="reno"?"Renovation":p.status==="build"?"Under construction":"Occupied"}</span></div>
   <div class="ms">${p.status==="now"?`${rentTxt(p)}`:`<span class="dot"></span>${avail(p)}`}</div>
   <div class="mm"><span>${p.status==="now"?esc(p.furn)+" · ":""}${esc(hint(p))}</span><span class="go">${ic("arrow")}</span></div></div></a>`;
@@ -1298,7 +1311,7 @@ function detail(p){
       <button type="button" class="pill" data-m="tour" aria-pressed="false">${ic("r360",'style="width:16px;height:16px;vertical-align:-3px;margin-right:6px"')}360° Tour</button>
       <button type="button" class="pill" data-m="vid" aria-pressed="false">${ic("play",'style="width:16px;height:16px;vertical-align:-3px;margin-right:6px"')}Video</button>
       <button type="button" class="pill" data-m="plan" aria-pressed="false">${ic("plan",'style="width:16px;height:16px;vertical-align:-3px;margin-right:6px"')}Floor plan</button></div>
-      <div class="stage"><div class="gal" id="gal">${p.photos.map((f,i)=>`<img src="${ph(f)}" alt="${esc(p.name)} photo ${i+1}" class="${i?"":"on"}">`).join("")}
+      <div class="stage"><div class="gal" id="gal">${p.photos.map((f,i)=>`<img src="${ph(f)}"${wh(ph(f))} alt="${esc(p.name)} photo ${i+1}" class="${i?"":"on"}">`).join("")}
       <button class="nav2 prev" type="button" aria-label="Previous photo">${ic("left")}</button><button class="nav2 next" type="button" aria-label="Next photo">${ic("right")}</button>
       <div class="dots">${p.photos.map((f,i)=>`<button type="button" aria-label="Photo ${i+1}" class="${i?"":"on"}" data-g="${i}"></button>`).join("")}</div></div><div id="alt" hidden></div></div></div>
     <div>
@@ -1357,7 +1370,7 @@ const photosOf=p=>p.photos.map((x,i)=>{const o=typeof x==="string"?{f:x}:x;const
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
 function galleryHTML(p){const L=photosOf(p),cats=[...new Set(L.map(x=>x.cat))];
   return `${cats.length>1?`<div class="gchips" role="group" aria-label="Filter photos">${["All",...cats].map((c,i)=>`<button type="button" class="gchip" data-gcat="${esc(c)}" aria-pressed="${!i}">${esc(c)}</button>`).join("")}</div>`:""}
-  <ul class="ggrid">${L.map((x,i)=>`<li data-cat="${esc(x.cat)}"><button type="button" class="gtile" data-lb="${i}" aria-label="Open ${esc(x.title)}" aria-haspopup="dialog"><span class="gz"><img src="${x.src}" alt="${esc(x.title)}" loading="lazy" draggable="false"></span><span class="gcap"><b>${esc(x.title)}</b><span>${esc(x.cat)}</span></span></button></li>`).join("")}</ul>`}
+  <ul class="ggrid">${L.map((x,i)=>`<li data-cat="${esc(x.cat)}"><button type="button" class="gtile" data-lb="${i}" aria-label="Open ${esc(x.title)}" aria-haspopup="dialog"><span class="gz"><img src="${x.src}"${wh(x.src)} alt="${esc(x.title)}" loading="lazy" draggable="false"></span><span class="gcap"><b>${esc(x.title)}</b><span>${esc(x.cat)}</span></span></button></li>`).join("")}</ul>`}
 const LB={el:null,list:[],i:0,from:null,ret:null};
 function lbBuild(){if(LB.el)return LB.el;const d=document.createElement("div");d.className="lb";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.hidden=true;
   d.innerHTML=`<button type="button" class="lb-bg" tabindex="-1" aria-label="Close"></button><div class="lb-top"><p class="lb-count" aria-live="polite"></p><button type="button" class="lb-x" aria-label="Close gallery">${ic("close")}</button></div>
@@ -1378,9 +1391,9 @@ function lbBuild(){if(LB.el)return LB.el;const d=document.createElement("div");d
 function lbShow(dir){const d=LB.el,x=LB.list[LB.i],img=d.querySelector(".lb-frame img");
   d.querySelector(".lb-count").textContent=`${LB.i+1} / ${LB.list.length}`;d.querySelector(".lb-cap").innerHTML=`<b>${esc(x.title)}</b><span>${esc(x.cat)}</span>`;
   d.setAttribute("aria-label",`${x.title}, photo ${LB.i+1} of ${LB.list.length}`);d.querySelectorAll(".lb-nav").forEach(b=>b.hidden=LB.list.length<2);
-  if(dir&&!RM.matches){img.animate([{opacity:1,transform:"translateX(0)"},{opacity:0,transform:`translateX(${-40*dir}px)`}],{duration:140,easing:"ease-out"}).onfinish=()=>{img.src=x.src;img.alt=x.title;
+  if(dir&&!RM.matches){img.animate([{opacity:1,transform:"translateX(0)"},{opacity:0,transform:`translateX(${-40*dir}px)`}],{duration:140,easing:"ease-out"}).onfinish=()=>{img.toggleAttribute("data-whole",!!wh(x.src));img.src=x.src;img.alt=x.title;paintWhole(img);
     img.animate([{opacity:0,transform:`translateX(${48*dir}px)`},{opacity:1,transform:"translateX(0)"}],{duration:320,easing:"cubic-bezier(.22,1,.36,1)"})}}
-  else{img.src=x.src;img.alt=x.title}}
+  else{img.toggleAttribute("data-whole",!!wh(x.src));img.src=x.src;img.alt=x.title;paintWhole(img)}}
 function lbOpen(list,i,fromEl){const d=lbBuild();LB.list=list;LB.i=i;LB.ret=document.activeElement;d.hidden=false;document.body.style.overflow="hidden";lbShow(0);
   const fr=d.querySelector(".lb-frame"),fade=[{opacity:0},{opacity:1}];
   d.querySelectorAll(".lb-bg,.lb-top,.lb-nav,.lb-cap").forEach(n=>n.animate(fade,{duration:220,easing:"ease-out"}));
