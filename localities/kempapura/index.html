@@ -1431,7 +1431,15 @@ const phoneOf=(ccSel,inSel)=>{const raw=$(inSel).value.trim();let cc=$(ccSel).va
   if(raw.startsWith("+")||raw.startsWith("00")){d=d.replace(/^00/,"");const m=["974","971","966","965","968","973","91","44","61","65","49","1"].find(c=>d.startsWith(c));if(m){cc="+"+m;d=d.slice(m.length)}}
   d=d.replace(/^0+/,"");if(cc==="+91"&&d.length===12&&d.startsWith("91"))d=d.slice(2);
   const ok=cc==="+91"?/^[6-9]\d{9}$/.test(d):/^\d{6,14}$/.test(d);return{ok,value:cc+" "+d}};
-const sendForm=async(form,data)=>{try{const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({"form-name":form,...data}).toString()});return r.ok}catch(e){return false}};
+/* ---- where enquiries go: Supabase (table public.enquiries, insert-only for the public key), else Netlify Forms ----
+   SUPA.key is the project's PUBLISHABLE (anon) key, which is safe in the page by design. Never put the secret/service_role key here. */
+const SUPA={url:"https://fbfyatqtpywmahsojhgk.supabase.co",key:""};
+const SUPA_COLS=["home","ref","kind","viewing_type","slot","name","phone","email","message","locality","size","budget","move_in"];
+const toSupa=async(form,data)=>{if(!SUPA.url||!SUPA.key)return false;const row={form,page:(location.pathname+location.hash).slice(0,300)};
+  for(const k of SUPA_COLS)if(data[k]!=null&&data[k]!=="")row[k]=String(data[k]);if(data.date)row.viewing_date=String(data.date);
+  try{const r=await fetch(SUPA.url+"/rest/v1/enquiries",{method:"POST",headers:{apikey:SUPA.key,Authorization:"Bearer "+SUPA.key,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)});return r.ok}catch(e){return false}};
+const toNetlify=async(form,data)=>{try{const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({"form-name":form,...data}).toString()});return r.ok}catch(e){return false}};
+const sendForm=async(form,data)=>await toSupa(form,data)||await toNetlify(form,data);
 
 /* enquiry */
 let cur=null;

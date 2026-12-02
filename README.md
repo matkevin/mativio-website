@@ -28,7 +28,7 @@ Full journeys are in `docs/user-journeys.md`.
 | Pages | One static `index.html` with inline CSS, markup and vanilla JS; hash routing (`location.hash` → `route()`), views are `<section data-view="…">` toggled with `.on` |
 | Data | JS constants in `index.html`: `CONTACT`, `P` (listings), `ST` (statuses), `CTA` (status → action), `LOC` (localities), `NB` (neighbourhood guide), `VIEWING` (bookable days and times) |
 | Crawlable pages | `tools/build-home-pages.mjs` (Node, no dependencies) reads `P` and `LOC` from `index.html` and writes `homes/<id>/` and `localities/<id>/`. Each is a copy of the site that opens on that home or locality, with its own title, description, canonical URL, Open Graph preview, schema.org data (`RealEstateListing` with an INR monthly `Offer`, `Apartment`/`Accommodation`, `PostalAddress`, amenities, breadcrumbs) and the content pre-rendered in the HTML. It also writes `available/` links, `sitemap.xml`, `robots.txt` and `qr/targets.json` |
-| Forms | Netlify Forms: `enquiry`, `notify`, `requirement`, `contact` (hidden skeleton forms in the HTML for detection; honeypot `bot-field`; JS posts `application/x-www-form-urlencoded` to `/`) |
+| Forms | **Supabase** table `public.enquiries` (project `fbfyatqtpywmahsojhgk`; insert-only for the public key), with **Netlify Forms** as the fallback when no key is set or Supabase fails: `enquiry`, `notify`, `requirement`, `contact` (hidden skeleton forms in the HTML for detection; honeypot `bot-field`; JS posts `application/x-www-form-urlencoded` to `/`) |
 | Fonts | Google Fonts: Cormorant Garamond 500/600, DM Sans 400–700 (`display=swap`, preconnect to fonts.googleapis.com and fonts.gstatic.com) |
 | 360° viewer | Pannellum 2.5.6 from cdnjs, loaded on demand only when a tour exists |
 | Maps | Google Maps short links per home (`p.map`); no embedded map API |
@@ -102,6 +102,19 @@ python3 tools/audit/drawer_reveal_test.py index.html /tmp/dr  # drag sheet (half
 ```
 
 The scripts block Google Fonts, so screenshots use fallback fonts; computed sizes are unaffected. Lighthouse and axe haven't been run yet; run them on a deploy preview.
+
+## Supabase (enquiries database)
+
+- **Project:** `fbfyatqtpywmahsojhgk` (`https://fbfyatqtpywmahsojhgk.supabase.co`), linked to this repo through Supabase's GitHub integration.
+- **Schema lives in `supabase/migrations/`.** It's reviewed in PRs like everything else. **When a PR with a migration is merged into `main`, the integration applies it to the live Supabase project**, so treat migrations as production changes.
+- **`public.enquiries`:** one row per website form submission (`form` = `enquiry` / `notify` / `requirement` / `contact`), with `status` new → contacted → viewing_booked → closed / spam.
+  - RLS is on. The public key may **insert only**, and only the form columns.
+  - No public read, update or delete.
+  - Field length limits, a phone or email is required, and at most 5 submissions per phone or email in 10 minutes.
+- **Read enquiries:** Supabase dashboard → Table Editor → `enquiries` (sort by `created_at`). Update `status` there until the Phase 2 admin panel exists.
+- **Website config:** `SUPA` in `index.html` holds the URL and the **publishable (anon) key**, which is public by design. **Never put the secret / `service_role` key in the repo or the page.** While `SUPA.key` is empty, forms go to Netlify Forms only.
+- **Email alerts:** not set up yet. Planned: a Database Webhook or Edge Function on insert, sending through an email service such as Resend. That provider's API key is kept as a Supabase secret, never in the repo.
+- **Test the rules locally** without touching the live project: Postgres 16 with `anon` and `authenticated` roles, then run the migration and try inserts and reads as `anon`.
 
 ## Netlify configuration
 

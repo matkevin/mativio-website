@@ -8,7 +8,7 @@
 | `review/botanical` | #6 | Closed (superseded by #8) | Botanical theme, mobile menu switch, listings scaling, gallery/lightbox, time-slot picker, legal updates, neighbourhood content, exact locations, real statuses and rents, mobile pillars 2 × 2 |
 | `review/responsive-ux` | #8 | **Merged** 26 Nov 2026 (contains #6) | Responsive/accessibility audit, handover docs, `tools/audit/`, spiral-wave background, home order, tagline in footer only, drag-to-close filter sheet, scroll reveals |
 | `review/radial-backgrounds` | #9 | **Merged** 27 Nov 2026 | L4 Radial Mist / D4 Radial Depth page backgrounds (replace the spiral waves); full-bleed leaves; header tagline restored; docs refreshed after #8 |
-| **`review/test-mode-noindex`** | **#10** | **Open, current development branch** (held to batch with contact details) | Test mode hidden from search engines; hero legibility on small screens; **crawlable home and locality pages with schema.org data, sitemap, always-current `/available/` links and QR codes**; DM Sans; listing carousels; docs refreshed after #9 |
+| **`review/test-mode-noindex`** | **#10** | **Open, current development branch** (held to batch with contact details) | Test mode hidden from search engines; hero legibility on small screens; **crawlable home and locality pages with schema.org data, sitemap, always-current `/available/` links and QR codes**; DM Sans; listing carousels; whole #674 photos; Supabase enquiries table and form routing; docs refreshed after #9 |
 
 - Preview: https://deploy-preview-10--mativio-website.netlify.app.
 - **Merge plan (owner decides):** merge #10 when the owner approves.
@@ -47,6 +47,7 @@
   - Mobile congestion fixes (PR #9): status pills sit on the card photo (≤ 1199 px); the details badge is on its own line above the address (≤ 599 px); key facts are 2 × 2 (≤ 374 px). Button labels stay on one line at all phone widths.
   - Sticky phone action bar shows only while the page's own action button is off screen (PR #9).
 - **Discoverability (PR #10):** a real page per home (`/homes/<id>/`) and locality (`/localities/<id>/`) with unique titles and descriptions, canonical URLs, schema.org `RealEstateListing`/`Offer` data and pre-rendered content; `sitemap.xml`; always-current `/available/` links; print-ready QR codes (`qr/index.html`).
+- **Enquiries database (PR #10):** `supabase/migrations/20261202120000_enquiries.sql` (RLS insert-only, column grants, validation, throttle; tested on local Postgres 16), and `sendForm` → Supabase with Netlify fallback.
 - **Typography and listings (PR #10):** DM Sans replaces Manrope for body and UI. "Our Properties" on the home page and "Homes in…" on locality pages are carousels at all viewports (the Properties page stays a searchable grid). Listed photos (`PHOTO_WHOLE`, for example the #674 renders) are shown whole instead of cropped.
   - Parking shown in general terms: "Available" for apartments, "Bike parking" for the hostel (PR #9; see `docs/property-data.md`).
   - Mobile menu: the dark-mode switch sits directly under "Book a viewing" (PR #9).
@@ -63,7 +64,9 @@
 3. Real photos, floor plans, 360° panoramas and short videos per home; genuine neighbourhood photos.
 4. Viewing hours and days (`VIEWING`).
 5. The name of the Coffee Board Layout park; measured distances for the neighbourhood guide.
-6. **Netlify:** enable form detection, redeploy, set the form-notification email recipient. Not confirmed as done.
+6. **Enquiry delivery:**
+   - **Supabase (primary):** the owner sends the project's **publishable (anon) key** for `SUPA.key`. The `enquiries` table is created when PR #10 merges (GitHub integration). Pending decisions: confirm the project region (Mumbai, `ap-south-1`, recommended for Indian tenants' data) and choose an email service (e.g. Resend) for new-enquiry alerts.
+   - **Netlify Forms (fallback):** the owner enabled notifications on 1 Dec. Form detection is to be confirmed after the next deploy.
 7. **Own domain** (e.g. mativio.in), then update `SITE` and the `index.html` SEO block, rebuild and re-run `make-qr.py`. **Needed before printing QR codes.**
 8. Approval to merge #10, and to say when the site leaves test mode for real tenants (then follow the README "Launch checklist").
 9. CCTV system brand/model (for Phase 5).
