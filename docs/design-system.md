@@ -44,7 +44,8 @@ All badges pass AA (5.5–6.9:1).
 | `--fs-hero` (home H1) | `clamp(76px,5.9vw,88px)` | `clamp(56px,6.2vw,64px)` | `clamp(40px,11.5vw,48px)` |
 | `--fs-h1` (page titles) | `clamp(56px,4.3vw,64px)` | `clamp(44px,5.4vw,48px)` | `clamp(36px,9.6vw,40px)` |
 | `--fs-h2` (section titles, `.ctitle`) | `clamp(44px,3.2vw,48px)` | `clamp(36px,4.4vw,40px)` | `clamp(30px,8.4vw,34px)` |
-| H3 / card title | `clamp(24px,2.4vw,30px)` | | 24 px |
+| H3 (section sub-headings) | `clamp(24px,2.4vw,30px)` | | 24 px |
+| Property card title (`.card h3`) | **DM Sans 600**, `clamp(18px,1.45vw,20px)` | | 18 px |
 | Body | 16 px / 1.6 | | |
 | Buttons | 16 px, 600 | | 17 px hero CTA |
 | Inputs | 16 px minimum (prevents iOS zoom) | | |
@@ -52,7 +53,7 @@ All badges pass AA (5.5–6.9:1).
 | `--fs-badge` | 12 px | | |
 | Eyebrow `.tag` | 12–13 px, 600, letter-spacing .3em, uppercase | | |
 
-Headings use Cormorant Garamond 500, line-height 1.05, `text-wrap: balance`. Body and UI use DM Sans (`"DM Sans",system-ui,sans-serif`; owner's choice, 1 Dec 2026, replacing Manrope). Each view has **exactly one H1**.
+Headings use Cormorant Garamond 500, line-height 1.05, `text-wrap: balance`, with **lining figures** (`font-variant-numeric: lining-nums`) so numbers such as "#674" sit level. Property card titles use DM Sans 600 instead (owner feedback, 2 Dec 2026), because small serif titles with numbers read poorly. Body and UI use DM Sans (`"DM Sans",system-ui,sans-serif`; owner's choice, 1 Dec 2026, replacing Manrope). Each view has **exactly one H1**.
 
 ## Breakpoints and layout
 
