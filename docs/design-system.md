@@ -90,6 +90,7 @@ Property listing grid: 3 columns on desktop, 2 on tablet, 1 on mobile. Card imag
   - swipe, the arrow buttons, and ←/→ on the focused track all work; it respects reduced motion.
 
   The Properties page is **not** a carousel: it's search results with filters, list view and "Show more" paging, which scale better as a grid. To change that, wrap `#listGrid` with `crslHTML()` / `crsl()`.
+- **Property card heights:** in grid view every row is the same height (`grid-auto-rows:1fr`), and each card's facts and buttons sit at the bottom (`.stats{margin-top:auto}`), so buttons line up across the grid whatever the title length or price text.
 - **Header:** sticky; becomes translucent with blur and a hairline on scroll; the wordmark folds (see Animations).
 - **Mobile menu (`#drawer`):** full-screen navy dialog (`role=dialog`, `aria-modal`) with links, "Book a viewing" and a dark-mode switch placed **directly under the last link** (no gap; owner feedback, 27 Nov 2026). Focus moves in and is trapped; Esc and the close button restore focus.
 - **Filters:** a search field; availability chips; selects for Locality, Type, Size, Furnishing, Budget and Sort; a result count; a grid/list toggle. On mobile the selects live in a **drag-to-close bottom sheet** (`#sheet`, which becomes a dialog when open) with Reset and Show, and the "Filters" button shows the active count. The sheet opens at **half** height (55% of the screen, at least 320 px, with Reset and Show always visible). Dragging the handle or header up snaps it to **full** (86%); a fast or long drag down closes it. The handle (`#fGrab`) is a button, so Enter or a tap toggles half/full. Esc, the close button, the scrim and Show also close it. It was inspired by 21st.dev "Drawer" (wensity) and written in vanilla JS.
@@ -151,6 +152,7 @@ Real photographic leaf cut-outs (`assets/leaves/*.png`, classes `.lf .lf-a/-b/-c
 | Lightbox | Opens from the tapped photo; slides between photos |
 | Scroll reveal | Home pillars, home cards, the Bengaluru banner, the story band, Our Story blocks, locality tiles and neighbourhood groups fade in and rise 16 px (opacity 0.6 s, transform 0.7 s, staggered 70 ms within a row) as they enter the viewport. It uses IntersectionObserver plus a MutationObserver, so newly rendered items are picked up. The hero is never hidden. JS adds `.rvon` to `<html>` only when motion is allowed. Inspired by 21st.dev "Reveal" (klyv-ui) |
 | Filter sheet | Height animates 0.32 s between snap points; follows the finger while dragging |
+| Parallax (owner request, 2 Dec 2026) | Framed photos (hero, Bengaluru banner, Our Story) are scaled 12% and drift slower than the page (`translate`, speed −0.08 to −0.1, at most 6% of the frame's height and ≤ 30 px), so their edges never show. Botanical leaves drift faster (speed 0.1–0.16, ≤ 80 px) for depth. It's driven by `PX` in the script (rAF, passive scroll) and uses the `translate` property, so the rotated pillars leaf keeps its rotation |
 | Reduced motion | `prefers-reduced-motion: reduce` turns off all animations and transitions, and scroll reveals are not applied at all |
 
 ## Accessibility baseline (verified 26 Nov 2026, PR #8)

@@ -312,7 +312,7 @@ body[data-v=property].cta-on footer::after{content:"";display:block;height:calc(
 .nf{text-align:center;max-width:560px;margin:0 auto;padding:clamp(30px,6vw,80px) 0}
 .nf .big{font:500 clamp(90px,14vw,150px)/1 "Cormorant Garamond",serif;color:var(--accent)}
 /* hide the injected "Powered by Netlify" badge and its card */
-#nl-badge,.nl-badge,#nl-card,.nl-card{display:none!important}
+#nl-badge,#nl-badge-frame,iframe[id^="nl-badge"],[id^="nl-badge"],.nl-badge,#nl-card,.nl-card{display:none!important}
 /* mobile first fold: full-bleed photo hero (<834px) */
 .mhero,.mtoggle{display:none}
 @media(max-width:833px){
@@ -689,6 +689,13 @@ header.scrolled .bar{padding-block:0;min-height:calc(var(--hdr) - 10px)}
 img[data-whole]{object-fit:contain!important;background:var(--line)}
 /* property cards: titles in DM Sans (like the home cards), so "#568 (1 HK)" and "#674" read cleanly */
 .card h3{font:600 clamp(18px,1.45vw,20px)/1.3 "DM Sans",system-ui,sans-serif;letter-spacing:-.005em;text-wrap:pretty}
+/* property cards: equal heights across the grid; facts and buttons line up at the bottom of every card */
+.grid:not(.list){grid-auto-rows:1fr}
+.grid:not(.list) .card .body>.stats{margin-top:auto}
+/* parallax: framed photos get a little headroom so their edges never show while they drift */
+.pxs{scale:1.12;will-change:translate}
+.mhero,.simg,.bimg{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.pxs{scale:1}}
 </style>
 </head>
 <body>
@@ -1594,6 +1601,15 @@ const rvIO=rvOn?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)
 const reveal=()=>{if(!rvOn)return;document.querySelectorAll(RV_SEL).forEach(el=>{if(el.classList.contains("rv"))return;const i=[...el.parentElement.children].indexOf(el);el.style.setProperty("--rvd",(i%4)*70+"ms");el.classList.add("rv");rvIO.observe(el)})};
 if(rvOn){document.documentElement.classList.add("rvon");let rvT;new MutationObserver(()=>{clearTimeout(rvT);rvT=setTimeout(reveal,30)}).observe($("main"),{childList:true,subtree:true})}
 addEventListener("hashchange",route);route();reveal();
+/* ---- gentle parallax: framed photos drift slower, botanical leaves drift faster (depth); off under reduced motion ----
+   [selector, speed, max px, framed]. Framed photos are scaled up 12% (.pxs) and drift at most 6% of their frame's height, so their edges never show. */
+const PX=[[".hero .shot img,.mhero img",-.1,30,1],[".bimg img,.simg img",-.08,30,1],[".lf-a,.lf-m",.16,80,0],[".lf-c,.lf-s",.1,80,0],[".lf-b",.12,80,0]];
+let pxEls=[],pxRaf=0;
+const pxCollect=()=>{pxEls=[];for(const [sel,sp,max,fr] of PX)document.querySelectorAll(sel).forEach(el=>{if(fr)el.classList.add("pxs");pxEls.push([el,sp,max,fr?el.closest(".shot,.mhero,.bimg,.simg")||el:el])})};
+const pxRun=()=>{pxRaf=0;const vh=innerHeight;for(const [el,sp,max,box] of pxEls){const r=box.getBoundingClientRect();if(!r.height||r.bottom<-200||r.top>vh+200)continue;
+  const m=box===el?max:Math.min(max,r.height*.06-1),y=Math.max(-m,Math.min(m,(r.top+r.height/2-vh/2)*sp));el.style.translate=`0 ${y.toFixed(1)}px`}};
+const pxReq=()=>{if(!pxRaf)pxRaf=requestAnimationFrame(pxRun)};
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){pxCollect();addEventListener("scroll",pxReq,{passive:true});addEventListener("resize",pxReq);addEventListener("hashchange",()=>setTimeout(()=>{pxCollect();pxRun()},60));pxRun()}
 $("#skip").addEventListener("click",e=>{e.preventDefault();const h=document.querySelector("[data-view].on h1, [data-view].on h2");if(h){h.tabIndex=-1;h.focus()}});
 }
 </script>
