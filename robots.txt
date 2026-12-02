@@ -1,0 +1,4 @@
+# Crawling is allowed so search engines can read the noindex tag while the site is in test mode.
+User-agent: *
+Allow: /
+Sitemap: https://mativio-website.netlify.app/sitemap.xml
