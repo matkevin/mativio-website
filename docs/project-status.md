@@ -8,7 +8,8 @@
 | `review/botanical` | #6 | Closed (superseded by #8) | Botanical theme, mobile menu switch, listings scaling, gallery/lightbox, time-slot picker, legal updates, neighbourhood content, exact locations, real statuses and rents, mobile pillars 2 × 2 |
 | `review/responsive-ux` | #8 | **Merged** 26 Nov 2026 (contains #6) | Responsive/accessibility audit, handover docs, `tools/audit/`, spiral-wave background, home order, tagline in footer only, drag-to-close filter sheet, scroll reveals |
 | `review/radial-backgrounds` | #9 | **Merged** 27 Nov 2026 | L4 Radial Mist / D4 Radial Depth page backgrounds (replace the spiral waves); full-bleed leaves; header tagline restored; docs refreshed after #8 |
-| **`review/test-mode-noindex`** | **#10** | **Open, current development branch** (held to batch with contact details) | Test mode hidden from search engines; hero legibility on small screens; **crawlable home and locality pages with schema.org data, sitemap, always-current `/available/` links and QR codes**; DM Sans; listing carousels; whole #674 photos; Supabase enquiries table and form routing; docs refreshed after #9 |
+| **`review/test-mode-noindex`** | **#10** | **Open** (held to batch with contact details) | Test mode hidden from search engines; hero legibility on small screens; **crawlable home and locality pages with schema.org data, sitemap, always-current `/available/` links and QR codes**; DM Sans; listing carousels; whole #674 photos; Supabase enquiries table and form routing; docs refreshed after #9 |
+| **`review/humanize-home`** | **#11** | **Open, preview branch** (stacked on #10) | Humanised home page and rental journey: new hero copy with a captioned representative image; Available now first; Our properties; Neighbourhoods with verified details; short Our story; "Request a viewing" everywhere; preferred-time note |
 
 - Preview: https://deploy-preview-10--mativio-website.netlify.app.
 - **Merge plan (owner decides):** merge #10 when the owner approves.
@@ -65,8 +66,13 @@
 4. Viewing hours and days (`VIEWING`).
 5. The name of the Coffee Board Layout park; measured distances for the neighbourhood guide.
 6. **Enquiry delivery:**
-   - **Supabase (primary):** the owner sends the project's **publishable (anon) key** for `SUPA.key`. The `enquiries` table is created when PR #10 merges (GitHub integration). Pending decisions: confirm the project region (Mumbai, `ap-south-1`, recommended for Indian tenants' data) and choose an email service (e.g. Resend) for new-enquiry alerts.
-   - **Netlify Forms (fallback):** the owner enabled notifications on 1 Dec. Form detection is to be confirmed after the next deploy.
+   - **Supabase:** moved to India on 2 Dec 2026 at the owner's request (Supabase has no Bengaluru region).
+     - New project `Mativio-Mumbai` (`ctzlfdfshdbhkydmwuss`), **ap-south-1 (Mumbai)**, Postgres 17, free plan.
+     - The enquiries migration is applied and recorded as `20261202120000`. Verified: RLS on, insert-only policy, 16 form columns, no public read/update/delete (REST read and update refused), throttle on, 0 rows.
+     - The site's `SUPA` points here with the project's default publishable key.
+     - **Owner to do:** connect Supabase's GitHub integration to `Mativio-Mumbai`, and pause or delete the old empty Singapore project `Mativio-MK` (`fbfyatqtpywmahsojhgk`).
+     - Email alerts for new enquiries (e.g. Resend) aren't set up yet.
+   - **Netlify Forms (fallback):** notifications enabled by the owner on 1 Dec; form detection to be confirmed after the next deploy.
 7. **Own domain** (e.g. mativio.in), then update `SITE` and the `index.html` SEO block, rebuild and re-run `make-qr.py`. **Needed before printing QR codes.**
 8. Approval to merge #10, and to say when the site leaves test mode for real tenants (then follow the README "Launch checklist").
 9. CCTV system brand/model (for Phase 5).

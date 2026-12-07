@@ -44,7 +44,8 @@ All badges pass AA (5.5–6.9:1).
 | `--fs-hero` (home H1) | `clamp(76px,5.9vw,88px)` | `clamp(56px,6.2vw,64px)` | `clamp(40px,11.5vw,48px)` |
 | `--fs-h1` (page titles) | `clamp(56px,4.3vw,64px)` | `clamp(44px,5.4vw,48px)` | `clamp(36px,9.6vw,40px)` |
 | `--fs-h2` (section titles, `.ctitle`) | `clamp(44px,3.2vw,48px)` | `clamp(36px,4.4vw,40px)` | `clamp(30px,8.4vw,34px)` |
-| H3 / card title | `clamp(24px,2.4vw,30px)` | | 24 px |
+| H3 (section sub-headings) | `clamp(24px,2.4vw,30px)` | | 24 px |
+| Property card title (`.card h3`) | **DM Sans 600**, `clamp(18px,1.45vw,20px)` | | 18 px |
 | Body | 16 px / 1.6 | | |
 | Buttons | 16 px, 600 | | 17 px hero CTA |
 | Inputs | 16 px minimum (prevents iOS zoom) | | |
@@ -52,7 +53,7 @@ All badges pass AA (5.5–6.9:1).
 | `--fs-badge` | 12 px | | |
 | Eyebrow `.tag` | 12–13 px, 600, letter-spacing .3em, uppercase | | |
 
-Headings use Cormorant Garamond 500, line-height 1.05, `text-wrap: balance`. Body and UI use DM Sans (`"DM Sans",system-ui,sans-serif`; owner's choice, 1 Dec 2026, replacing Manrope). Each view has **exactly one H1**.
+Headings use Cormorant Garamond 500, line-height 1.05, `text-wrap: balance`, with **lining figures** (`font-variant-numeric: lining-nums`) so numbers such as "#674" sit level. Property card titles use DM Sans 600 instead (owner feedback, 2 Dec 2026), because small serif titles with numbers read poorly. Body and UI use DM Sans (`"DM Sans",system-ui,sans-serif`; owner's choice, 1 Dec 2026, replacing Manrope). Each view has **exactly one H1**.
 
 ## Breakpoints and layout
 
@@ -61,13 +62,13 @@ Side padding `--side`: 80 px (≥ 1440), 48 (≤ 1439), 32 (≤ 1279), 24 (≤ 1
 | Range | Behaviour |
 |---|---|
 | ≥ 1366 | Header shows the wordmark plus the "LAND · LIVING · LEGACY" tagline (folds away on scroll) |
-| ≥ 1024 | Full navigation: Home, Properties, Localities, Our Story, Contact · theme switch · "Book a viewing" |
+| ≥ 1024 | Full navigation: Home, Properties, Localities, Our Story, Contact · theme switch · "Request a viewing" |
 | 1024–1199 landscape and desktop | Hero split ≈ 42% copy / 58% photo; the photo bleeds to the right edge and fades into the page |
 | 834–1199 portrait | Hero stacks: copy first, then a full-width photo |
 | 834–1023 | Compact navigation: menu button, theme switch, "Book" |
 | ≤ 1100 | Brand pillars in a 2 × 2 grid with descriptions (4 across above that) |
 | ≤ 833 (mobile layout) | Hamburger menu; round theme button in the header; full-bleed photo hero under a transparent header; property cards one per row (home page cards scroll horizontally); availability chips in one swipeable row; filters in a bottom sheet |
-| ≤ 599 | Full-width hero CTA; sticky bottom action bar on property details, shown **only while the page's own action buttons are off screen** (see Components) |
+| ≤ 599 | Full-width hero CTA; sticky bottom "Request a viewing" bar on property details, shown **only while the page's own action buttons are off screen** (see Components) |
 
 Property listing grid: 3 columns on desktop, 2 on tablet, 1 on mobile. Card image ratio is 1.6:1. The Properties page shows 9 homes per page with "Show more", in grid or list view (`localStorage["mativio-view"]`). The home page shows up to 6 homes.
 
@@ -79,8 +80,14 @@ Property listing grid: 3 columns on desktop, 2 on tablet, 1 on mobile. Card imag
 - **Home-page mini card (`.mini`):** photo → title + status pill → availability or rent → details. **≤ 1199 px:** the pill sits on the photo's top-left corner so the title gets the full width (owner feedback, 27 Nov 2026). Pills never shrink (`flex:none`).
 - **Button labels never wrap on phones:** the Our Story "Get to know us" button uses tighter padding (≤ 599 px: `0 20px`; ≤ 374 px: `0 16px`, 15 px text). The notify-form button takes its own full-width row (≤ 599 px). Action-row buttons (`.dacts`) tighten at ≤ 374 px. Check with a wrap scan at 430/390/360/320 when adding buttons.
 - **Property details header (phones ≤ 599 px):** the status badge sits on its own line above the address instead of beside it. **≤ 374 px:** the four key facts become a 2 × 2 grid.
-- **Sticky phone action bar (`#mcta`, ≤ 599 px, property details):** rent and the status action ("Book a viewing" / "Register interest" / "Notify me"). An IntersectionObserver (`watchCTA()`) watches the in-page buttons marked `data-pcta`: the main action button and, for homes that aren't available, the notify form's submit button. The bar slides out (`.off`: `translateY(110%)`, then `visibility:hidden`, `inert`, `aria-hidden`) while any of them is on screen, and slides back in once they're all off screen. It works from the real viewport height, so short and tall phones behave correctly. Mark any new in-page equivalent of the bar's action with `data-pcta`. Room for the bar is reserved **only while it shows** (`body.cta-on`), as navy space at the end of the footer (`footer::after`), so the page never ends in an empty gap.
+- **Sticky phone action bar (`#mcta`, ≤ 599 px, property details):** rent and the status action ("Request a viewing" / "Register interest" / "Notify me"). An IntersectionObserver (`watchCTA()`) watches the in-page buttons marked `data-pcta`: the main action button and, for homes that aren't available, the notify form's submit button. The bar slides out (`.off`: `translateY(110%)`, then `visibility:hidden`, `inert`, `aria-hidden`) while any of them is on screen, and slides back in once they're all off screen. It works from the real viewport height, so short and tall phones behave correctly. Mark any new in-page equivalent of the bar's action with `data-pcta`. Room for the bar is reserved **only while it shows** (`body.cta-on`), as navy space at the end of the footer (`footer::after`), so the page never ends in an empty gap.
 - **Whole photos (`PHOTO_WHOLE`):** listed photos use `object-fit: contain` everywhere they appear (home card, Properties card, detail gallery, Photos grid, lightbox). `paintWhole()` fills the empty sides by stretching the photo's own 4% edge strips (14 rows) across them, so the scene continues without a hard box. It's used for the #674 elevation renders. Card and frame sizes don't change.
+- **Home sections (Dec 2026):**
+  - **Hero:** `.hcopy` + `figure.hshot` with a `.pcap` caption. Lighter fade: the mask is on the image only (14% left / 8% bottom / 6% top on desktop; 9% top and bottom on phones), so the caption stays crisp. On phones the photo sits **below** the copy (5:4 crop, full bleed) instead of behind it.
+  - **Available now:** `.avail` feature card, photo left and facts right (stacked on phones), using `.nophoto` when there's no confirmed photo; `.aempty` for the empty state.
+  - **Neighbourhoods:** `.nbt` / `.nbc` cards.
+  - **Captions:** `.pcap`, a small pill at the photo's corner that labels representative images.
+  - **Leaves:** none near the headline. On desktop one leaf (`.lf-m`) at the photo's top-right edge; on phones none in the hero.
 - **Listing carousel (`.crsl`, `crslHTML()` + `crsl()`):** the home page's "Our Properties" (up to `HOME_MAX` = 12 homes) and each locality's "Homes in…" list. The cards are unchanged, in a horizontal scroll-snap track:
   - 3 per view on desktop, 2 below 1024 px, about 1.2 below 600 px (the next card peeks in) and 1.1 below 375 px;
   - **≥ 600 px:** round arrow buttons (48 px, accent border) sit on the card photos' midline at the track edges. They dim at the ends;
@@ -89,8 +96,9 @@ Property listing grid: 3 columns on desktop, 2 on tablet, 1 on mobile. Card imag
   - swipe, the arrow buttons, and ←/→ on the focused track all work; it respects reduced motion.
 
   The Properties page is **not** a carousel: it's search results with filters, list view and "Show more" paging, which scale better as a grid. To change that, wrap `#listGrid` with `crslHTML()` / `crsl()`.
+- **Property card heights:** in grid view every row is the same height (`grid-auto-rows:1fr`), and each card's facts and buttons sit at the bottom (`.stats{margin-top:auto}`), so buttons line up across the grid whatever the title length or price text.
 - **Header:** sticky; becomes translucent with blur and a hairline on scroll; the wordmark folds (see Animations).
-- **Mobile menu (`#drawer`):** full-screen navy dialog (`role=dialog`, `aria-modal`) with links, "Book a viewing" and a dark-mode switch placed **directly under the last link** (no gap; owner feedback, 27 Nov 2026). Focus moves in and is trapped; Esc and the close button restore focus.
+- **Mobile menu (`#drawer`):** full-screen navy dialog (`role=dialog`, `aria-modal`) with links, "Request a viewing" and a dark-mode switch placed **directly under the last link** (no gap; owner feedback, 27 Nov 2026). Focus moves in and is trapped; Esc and the close button restore focus.
 - **Filters:** a search field; availability chips; selects for Locality, Type, Size, Furnishing, Budget and Sort; a result count; a grid/list toggle. On mobile the selects live in a **drag-to-close bottom sheet** (`#sheet`, which becomes a dialog when open) with Reset and Show, and the "Filters" button shows the active count. The sheet opens at **half** height (55% of the screen, at least 320 px, with Reset and Show always visible). Dragging the handle or header up snaps it to **full** (86%); a fast or long drag down closes it. The handle (`#fGrab`) is a button, so Enter or a tap toggles half/full. Esc, the close button, the scrim and Show also close it. It was inspired by 21st.dev "Drawer" (wensity) and written in vanilla JS.
 - **Gallery:** swipeable slider with dots; tap, click or Enter opens the **lightbox** (`.lb`, modal: arrows, swipe, Esc, focus returned). The Photos tab has category chips. It was adapted from 21st.dev "Image Gallery" and rewritten without React.
 - **Time-slot picker (`#tsp`):** a strip of the next 14 days plus that day's times, keyboard navigable (arrow keys), showing the IST note. It was adapted from 21st.dev "Time Slot Picker" without React.
@@ -150,6 +158,7 @@ Real photographic leaf cut-outs (`assets/leaves/*.png`, classes `.lf .lf-a/-b/-c
 | Lightbox | Opens from the tapped photo; slides between photos |
 | Scroll reveal | Home pillars, home cards, the Bengaluru banner, the story band, Our Story blocks, locality tiles and neighbourhood groups fade in and rise 16 px (opacity 0.6 s, transform 0.7 s, staggered 70 ms within a row) as they enter the viewport. It uses IntersectionObserver plus a MutationObserver, so newly rendered items are picked up. The hero is never hidden. JS adds `.rvon` to `<html>` only when motion is allowed. Inspired by 21st.dev "Reveal" (klyv-ui) |
 | Filter sheet | Height animates 0.32 s between snap points; follows the finger while dragging |
+| Parallax (owner request, 2 Dec 2026) | Framed photos (hero, Bengaluru banner, Our Story) are scaled 12% and drift slower than the page (`translate`, speed −0.08 to −0.1, at most 6% of the frame's height and ≤ 30 px), so their edges never show. Botanical leaves drift faster (speed 0.1–0.16, ≤ 80 px) for depth. It's driven by `PX` in the script (rAF, passive scroll) and uses the `translate` property, so the rotated pillars leaf keeps its rotation |
 | Reduced motion | `prefers-reduced-motion: reduce` turns off all animations and transitions, and scroll reveals are not applied at all |
 
 ## Accessibility baseline (verified 26 Nov 2026, PR #8)

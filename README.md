@@ -15,7 +15,7 @@ Working rules for contributors and Claude Code are in **`CLAUDE.md`**.
 - One shareable link per home (`/homes/<id>/`) with a rich WhatsApp/social preview.
 - Search, filters, sort, grid/list view and paging for many listings.
 - Property details: gallery with lightbox, 360° tour and video tabs (content pending), amenities, location with Google Maps link, neighbourhood guide.
-- Book a viewing (in person or video call, day + time slot in IST), ask a question, notify me / register interest, "not finding the right home?" requirement alerts, contact form.
+- Request a viewing (in person or video call, preferred day + time in IST; the family calls to confirm), ask a question, notify me / register interest, "not finding the right home?" requirement alerts, contact form.
 - Locality pages, Our Story, Privacy Policy, Terms of Use, 404, offline and loading states.
 - Light (default) and dark themes, remembered per visitor.
 
@@ -28,7 +28,7 @@ Full journeys are in `docs/user-journeys.md`.
 | Pages | One static `index.html` with inline CSS, markup and vanilla JS; hash routing (`location.hash` → `route()`), views are `<section data-view="…">` toggled with `.on` |
 | Data | JS constants in `index.html`: `CONTACT`, `P` (listings), `ST` (statuses), `CTA` (status → action), `LOC` (localities), `NB` (neighbourhood guide), `VIEWING` (bookable days and times) |
 | Crawlable pages | `tools/build-home-pages.mjs` (Node, no dependencies) reads `P` and `LOC` from `index.html` and writes `homes/<id>/` and `localities/<id>/`. Each is a copy of the site that opens on that home or locality, with its own title, description, canonical URL, Open Graph preview, schema.org data (`RealEstateListing` with an INR monthly `Offer`, `Apartment`/`Accommodation`, `PostalAddress`, amenities, breadcrumbs) and the content pre-rendered in the HTML. It also writes `available/` links, `sitemap.xml`, `robots.txt` and `qr/targets.json` |
-| Forms | **Supabase** table `public.enquiries` (project `fbfyatqtpywmahsojhgk`; insert-only for the public key), with **Netlify Forms** as the fallback when no key is set or Supabase fails: `enquiry`, `notify`, `requirement`, `contact` (hidden skeleton forms in the HTML for detection; honeypot `bot-field`; JS posts `application/x-www-form-urlencoded` to `/`) |
+| Forms | **Supabase** table `public.enquiries` (project `ctzlfdfshdbhkydmwuss`, Mumbai; insert-only for the public key), with **Netlify Forms** as the fallback when no key is set or Supabase fails: `enquiry`, `notify`, `requirement`, `contact` (hidden skeleton forms in the HTML for detection; honeypot `bot-field`; JS posts `application/x-www-form-urlencoded` to `/`) |
 | Fonts | Google Fonts: Cormorant Garamond 500/600, DM Sans 400–700 (`display=swap`, preconnect to fonts.googleapis.com and fonts.gstatic.com) |
 | 360° viewer | Pannellum 2.5.6 from cdnjs, loaded on demand only when a tour exists |
 | Maps | Google Maps short links per home (`p.map`); no embedded map API |
@@ -108,8 +108,9 @@ The scripts block Google Fonts, so screenshots use fallback fonts; computed size
 
 ## Supabase (enquiries database)
 
-- **Project:** `fbfyatqtpywmahsojhgk` (`https://fbfyatqtpywmahsojhgk.supabase.co`), linked to this repo through Supabase's GitHub integration.
-- **CLI:** `npm install`, then `npx supabase --version`. Link once with `npx supabase login` and `npx supabase link --project-ref fbfyatqtpywmahsojhgk`. Then `npx supabase migration new <name>` creates a migration and `npx supabase db diff` / `db lint` check changes. Never commit `supabase/.temp` or `.env` files; both are git-ignored.
+- **Project:** `Mativio-Mumbai`, ref `ctzlfdfshdbhkydmwuss` (`https://ctzlfdfshdbhkydmwuss.supabase.co`), region **ap-south-1 (Mumbai)**, Postgres 17, free plan (org MK Org). It was created on 2 Dec 2026 so data stays in India; Supabase has no Bengaluru region. The **GitHub integration must be connected to this project** in the Supabase dashboard. The earlier Singapore project `Mativio-MK` (`fbfyatqtpywmahsojhgk`) is empty and unused, so pause or delete it.
+- **Preview deploys write to the same live project.** A form submitted on a deploy preview creates a real row, so mark test rows as `spam` or delete them in the dashboard.
+- **CLI:** `npm install`, then `npx supabase --version`. Link once with `npx supabase login` and `npx supabase link --project-ref ctzlfdfshdbhkydmwuss`. Then `npx supabase migration new <name>` creates a migration and `npx supabase db diff` / `db lint` check changes. Never commit `supabase/.temp` or `.env` files; both are git-ignored.
 - **Schema lives in `supabase/migrations/`.** It's reviewed in PRs like everything else. **When a PR with a migration is merged into `main`, the integration applies it to the live Supabase project**, so treat migrations as production changes.
 - **`public.enquiries`:** one row per website form submission (`form` = `enquiry` / `notify` / `requirement` / `contact`), with `status` new → contacted → viewing_booked → closed / spam.
   - RLS is on. The public key may **insert only**, and only the form columns.
@@ -127,7 +128,7 @@ There's no `netlify.toml`; the site is configured in the Netlify UI (confirm the
 - Site: `mativio-website`. Production branch: `main`. No build command; publish directory is the repo root.
 - **Deploy previews** are built for pull requests: `deploy-preview-<PR>--mativio-website.netlify.app`. They're free; production deploys cost about 15 credits each, so ship in batches.
 - **Forms:** enable *Forms → form detection*, then redeploy once. Add email alerts under *Site configuration → Notifications → Form submission notifications* (owner to set the recipient). Not yet confirmed as done.
-- The injected Netlify badge is hidden with CSS (`#nl-badge, .nl-badge, #nl-card, .nl-card`).
+- The injected Netlify badge is hidden with CSS. Since Dec 2026 Netlify injects it as `iframe#nl-badge-frame` (via `/.netlify/scripts/hud`), so the rule covers `[id^="nl-badge"]` as well as the older `#nl-badge, .nl-badge, #nl-card, .nl-card`. The **Netlify Drawer** toolbar on deploy previews only is switched off in Netlify (Project configuration → Build & deploy → Deploy Previews → Netlify Drawer); tenants never see it.
 - **Test mode is hidden from search engines** in three places: `<meta name="robots" content="noindex, nofollow">` in `index.html` and `404.html` (generated pages copy it from `index.html`), and an `X-Robots-Tag: noindex, nofollow` header for every path in `_headers`. The generated `robots.txt` deliberately **allows** crawling: a blocked crawler can't read the noindex, so already-found pages could stay in results. WhatsApp and social link previews still work.
 - **Own domain:** planned (e.g. mativio.in). When it's added, replace `https://mativio-website.netlify.app` in `SITE` (`tools/build-home-pages.mjs`) and in the `<!--SEO-->` block of `index.html` (canonical, `og:url`, `og:image`, JSON-LD). Then run the build and `make-qr.py`. If Netlify remains the host, make the own domain primary there so the old netlify.app links redirect.
 
@@ -149,6 +150,8 @@ Do this only when the owner says the site is ready for real tenants. Batch it in
 - **`NB`**: neighbourhood guide by locality (owner's verified master list; **no distances** until measured).
 - **`VIEWING`**: `days` ahead (14), `closed` weekdays (0 = Sunday), `times` (24 h), `taken` slots (`"YYYY-MM-DD HH:MM"`), `zone` (IST).
 - Photos: put JPGs in `assets/photos/` and refer to them without `.jpg`.
+- **`PHOTO_CONFIRMED`** (next to `ph()`): names of **real photos of our homes** that the owner has confirmed. Until a home has one, the home page's Available now card shows "Photos of this home are coming soon", and other home-page images are captioned "Representative image". Add photo names here as real photos arrive.
+- **`LOC[].fact`:** one verified, practical detail per locality (landmark or transport, no distances), shown on the home page's Neighbourhoods cards. Use only items from the owner's verified list in `docs/property-data.md`.
 - **`PHOTO_WHOLE`** (next to `ph()`): photo names that must be shown **whole** instead of cropped to the frame, for architect's renders, elevations, floor-plan-like images, or tall or square shots. Example: `["cof674","cof674_wide"]`. The empty sides continue the photo's own edge colours, so the frame keeps its size and the grid stays even. Normal camera photos look best cropped, so leave them out.
 
 ## Routes (hash links)

@@ -42,7 +42,7 @@
 html{scroll-padding-top:90px}
 body{margin:0;color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip;
 background:radial-gradient(1200px 600px at 0% 0%,var(--bg2),transparent 60%),var(--bg);min-height:100vh;transition:background-color .3s}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0;text-wrap:balance;font-variant-numeric:lining-nums}
 h1{font-size:clamp(44px,6.4vw,84px);letter-spacing:-.01em}
 h2{font-size:clamp(34px,4.2vw,52px)}h3{font-size:clamp(24px,2.4vw,30px)}
 a{color:inherit}
@@ -312,7 +312,7 @@ body[data-v=property].cta-on footer::after{content:"";display:block;height:calc(
 .nf{text-align:center;max-width:560px;margin:0 auto;padding:clamp(30px,6vw,80px) 0}
 .nf .big{font:500 clamp(90px,14vw,150px)/1 "Cormorant Garamond",serif;color:var(--accent)}
 /* hide the injected "Powered by Netlify" badge and its card */
-#nl-badge,.nl-badge,#nl-card,.nl-card{display:none!important}
+#nl-badge,#nl-badge-frame,iframe[id^="nl-badge"],[id^="nl-badge"],.nl-badge,#nl-card,.nl-card{display:none!important}
 /* mobile first fold: full-bleed photo hero (<834px) */
 .mhero,.mtoggle{display:none}
 @media(max-width:833px){
@@ -687,6 +687,79 @@ header.scrolled .bar{padding-block:0;min-height:calc(var(--hdr) - 10px)}
 }
 /* photos listed in PHOTO_WHOLE: show the whole picture; JS extends its edge colours into the empty sides */
 img[data-whole]{object-fit:contain!important;background:var(--line)}
+/* property cards: titles in DM Sans (like the home cards), so "#568 (1 HK)" and "#674" read cleanly */
+.card h3{font:600 clamp(18px,1.45vw,20px)/1.3 "DM Sans",system-ui,sans-serif;letter-spacing:-.005em;text-wrap:pretty}
+/* property cards: equal heights across the grid; facts and buttons line up at the bottom of every card */
+.grid:not(.list){grid-auto-rows:1fr}
+.grid:not(.list) .card .body>.stats{margin-top:auto}
+/* parallax: framed photos get a little headroom so their edges never show while they drift */
+.pxs{scale:1.12;will-change:translate}
+.mhero,.simg,.bimg{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.pxs{scale:1}}
+/* ===== Humanised home (preview branch): hero, Available now, Our properties, Neighbourhoods, Our story ===== */
+figure.shot,figure.simg{margin:0}
+.pcap{position:absolute;right:14px;bottom:14px;z-index:3;max-width:calc(100% - 28px);font:500 12.5px/1.35 "DM Sans",system-ui,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid var(--line);padding:5px 11px;border-radius:999px;box-shadow:0 2px 10px rgba(20,34,53,.12)}
+.pcap:empty{display:none}
+/* hero: cleaner crop, lighter fade (mask on the image only, so the caption stays crisp) */
+.hero .hshot{-webkit-mask-image:none!important;mask-image:none!important;overflow:hidden}
+.hero .hshot::after{display:none!important}
+.hero .hshot img{object-position:center 62%}
+@media(min-width:834px){
+ .hero .hshot img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%),linear-gradient(0deg,transparent 0,#000 8%),linear-gradient(180deg,transparent 0,#000 6%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 14%),linear-gradient(0deg,transparent 0,#000 8%),linear-gradient(180deg,transparent 0,#000 6%);mask-composite:intersect}
+ .hero .hcopy h1{max-width:12ch}
+}
+@media(min-width:834px) and (max-width:1199px) and (orientation:portrait){
+ .hero .hshot img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 8%),linear-gradient(0deg,transparent 0,#000 8%);mask-image:linear-gradient(180deg,transparent 0,#000 8%),linear-gradient(0deg,transparent 0,#000 8%)}
+}
+.hero .sub{max-width:36ch}
+@media(max-width:833px){
+ .hero{min-height:0;padding-bottom:8px}
+ .hero .hshot{display:block;order:2;position:relative;align-self:stretch;margin:26px calc(-1*var(--side)) 0;aspect-ratio:5/4;height:auto;border-radius:0;box-shadow:none}
+ .hero .hshot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%),linear-gradient(0deg,transparent 0,#000 9%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 9%),linear-gradient(0deg,transparent 0,#000 9%);mask-composite:intersect}
+ .hero .hshot .pcap{right:var(--side);bottom:16px}
+ .hero h1{font-size:clamp(40px,11vw,54px)}
+ .hero p.sub{font-size:17.5px;max-width:34ch;margin:18px 0 26px}
+ .hero .ctas{flex-direction:column;align-items:stretch;gap:10px}
+ .hero .ctas .know{display:inline-flex;align-self:center}
+ .lf-a,.lf-m{display:none!important}
+}
+/* leaves: a quiet accent away from the headline */
+@media(min-width:834px){.lf-a{display:none!important}.lf-m{display:block;top:-6px;right:calc(50% - 50vw - 8px);left:auto;width:clamp(150px,13vw,200px);opacity:.85;z-index:3}}
+.nbhd{position:relative}
+.nbhd .lf-c{top:auto;bottom:-70px}
+@media(max-width:833px){.nbhd .lf-c{bottom:-50px}}
+/* Available now */
+#availList{display:grid;gap:22px}
+.avail{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.amedia{position:relative;display:block;min-height:320px;background:color-mix(in srgb,var(--bg2) 55%,var(--card));text-decoration:none;color:inherit}
+.amedia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nophoto{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;padding:28px;text-align:center;color:var(--mute);border-right:1px dashed var(--line)}
+.nophoto svg.i{width:40px;height:40px;color:var(--accent);stroke-width:1.2}
+.nophoto b{font:500 24px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.nophoto span{font-size:14.5px;max-width:30ch}
+.abody{padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.abody h3{font-size:clamp(28px,2.6vw,34px)}.abody h3 a{text-decoration:none;color:inherit}
+.abody .loc{margin:0}
+.arent{font:600 clamp(24px,2.2vw,28px) "DM Sans",system-ui,sans-serif;margin:4px 0 0}
+.afacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:8px 0 6px;width:100%;border-top:1px solid var(--line);padding-top:14px}
+.afacts dt{font-size:13px;color:var(--mute)}.afacts dd{margin:2px 0 0;font-weight:600}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.aempty{text-align:center;padding:40px 22px;border:1px dashed var(--line);border-radius:24px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.aempty p{margin:0 auto 10px;max-width:52ch}
+@media(max-width:833px){.avail{grid-template-columns:1fr}.amedia{min-height:0;aspect-ratio:16/10}.nophoto{border-right:0;border-bottom:1px dashed var(--line)}.acts{width:100%}.acts .btn{flex:1 1 200px}}
+/* Neighbourhoods */
+.nbt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.nbc{display:flex;flex-direction:column;gap:10px;padding:26px 24px 22px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);text-decoration:none;color:inherit;transition:transform .25s}
+.nbc:hover{transform:translateY(-3px)}
+.nbi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+.nbi svg.i{width:22px;height:22px}
+.nbc h3{font-size:clamp(26px,2.2vw,30px)}
+.nbc p{margin:0;color:var(--mute);font-size:15.5px;line-height:1.55}
+.nbc .link{margin-top:auto;padding-top:6px}
+@media(max-width:1023px){.nbt{grid-template-columns:1fr}.nbc{padding:22px 20px}}
+/* Our story */
+.simg .pcap{right:14px;bottom:14px}
+.tsp-hint{margin:2px 0 10px;font-size:14px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -753,7 +826,7 @@ img[data-whole]{object-fit:contain!important;background:var(--line)}
       <button type="button" data-mode="light" aria-label="Light theme"><svg class="i"><use href="#sun"/></svg></button>
       <button type="button" data-mode="dark" aria-label="Dark theme"><svg class="i"><use href="#moon"/></svg></button>
     </div>
-    <a class="btn" href="#book" style="min-height:44px;padding:0 22px;border:0;gap:0">Book<span class="bk">&nbsp;a viewing</span></a>
+    <a class="btn" href="#book" aria-label="Request a viewing" style="min-height:44px;padding:0 22px;border:0;gap:0">Request<span class="bk">&nbsp;a viewing</span></a>
   </nav>
   <button class="mtoggle" type="button" id="mtoggle" aria-label="Switch to dark theme"><svg class="i"><use href="#sun"/></svg></button>
   <button class="burger" type="button" id="burger" aria-label="Open menu"><svg class="i"><use href="#menu"/></svg></button>
@@ -767,7 +840,7 @@ img[data-whole]{object-fit:contain!important;background:var(--line)}
   <a href="#localities"><svg class="i"><use href="#pin"/></svg>Localities</a>
   <a href="#story"><svg class="i"><use href="#sprout"/></svg>Our Story</a>
   <a href="#contact"><svg class="i"><use href="#mail"/></svg>Contact</a>
-  <a href="#book"><svg class="i"><use href="#cal"/></svg>Book a viewing</a>
+  <a href="#book"><svg class="i"><use href="#cal"/></svg>Request a viewing</a>
   <div class="modes">
     <label class="sw"><svg class="i"><use href="#moon"/></svg>Dark mode<input type="checkbox" role="switch" id="dmSwitch"><span class="track" aria-hidden="true"><span class="knob"></span></span></label>
   </div>
@@ -778,39 +851,37 @@ img[data-whole]{object-fit:contain!important;background:var(--line)}
 <section data-view="home" class="botan">
   <img class="lf lf-a" src="/assets/leaves/d_tl.png" alt="" aria-hidden="true" loading="lazy"><img class="lf lf-m" src="/assets/leaves/m_tr.png" alt="" aria-hidden="true" loading="lazy">
   <div class="hero">
-    <div class="mhero" aria-hidden="true"><img class="only-l" src="/assets/photos/mhero_l.jpg" alt=""><img class="only-d" src="/assets/photos/mhero_d.jpg" alt=""></div>
-    <div>
-      <h1>Find a place to call home.</h1>
-      <p class="sub">Family-owned homes, thoughtfully cared for in Bengaluru.</p>
-      <div class="ctas"><a class="btn" href="#properties">Explore available homes <svg class="i"><use href="#arrow"/></svg></a><a class="link know" href="#story">Get to know us</a></div>
+    <div class="hcopy">
+      <h1>Homes for rent in North Bengaluru</h1>
+      <p class="sub">We’re a Bengaluru family renting out homes we own. See what’s available and arrange a viewing directly with us.</p>
+      <div class="ctas"><a class="btn" href="#available">See available homes <svg class="i"><use href="#arrow"/></svg></a><a class="link know" href="#story">Meet the owners</a></div>
     </div>
-    <div class="shot"><img class="only-l" src="/assets/photos/hero_light.jpg" alt="Mativio residence among trees in golden light"><img class="only-d" src="/assets/photos/hero_dark.jpg" alt="Mativio residence at dusk with the Mativio sign"></div>
+    <figure class="shot hshot"><img class="only-l" src="/assets/photos/hero_light.jpg" alt="Representative image of a residential building among trees"><img class="only-d" src="/assets/photos/hero_light.jpg" alt="Representative image of a residential building among trees">
+      <figcaption class="pcap" id="heroCap"></figcaption></figure>
   </div>
-  <div class="sec">
-    <h2 class="ctitle">Our Properties</h2>
+  <div class="sec" id="availSec" aria-labelledby="availH">
+    <h2 class="ctitle" id="availH">Available now</h2>
+    <div id="availList"></div>
+  </div>
+  <div class="sec" id="ourSec" aria-labelledby="ourH">
+    <h2 class="ctitle" id="ourH">Our properties</h2>
+    <p class="csub">Homes that are occupied or still being built. Register interest and we’ll tell you when one opens up.</p>
     <div class="crsl" id="homeCrsl"><div class="minis crsl-track" id="homeGrid" tabindex="0" role="region" aria-label="Our properties (scroll sideways for more)"></div>
       <div class="crsl-bar"><button type="button" class="crsl-btn crsl-prev" aria-controls="homeGrid" aria-label="Previous homes"><svg class="i"><use href="#left"/></svg></button><span class="crsl-count" aria-hidden="true"></span><button type="button" class="crsl-btn crsl-next" aria-controls="homeGrid" aria-label="Next homes"><svg class="i"><use href="#right"/></svg></button></div></div>
     <div class="cmore"><a class="link gold" href="#properties">View all properties <svg class="i"><use href="#arrow"/></svg></a></div>
   </div>
-  <div class="pillars">
-    <div><svg class="i"><use href="#home"/></svg><p><b>Family-Owned</b><span>A personal, long-term approach to our properties</span></p></div>
-    <div><svg class="i"><use href="#shield"/></svg><p><b>Thoughtfully Managed</b><span>Well-maintained homes and responsive support</span></p></div>
-    <div><svg class="i"><use href="#tree"/></svg><p><b>Bengaluru Rooted</b><span>Prime neighbourhoods with everyday conveniences</span></p></div>
-    <div><svg class="i"><use href="#gem"/></svg><p><b>Built for Generations</b><span>Homes created and cared for with lasting value</span></p></div>
+  <div class="sec nbhd" aria-labelledby="nbhH">
     <img class="lf lf-b" src="/assets/leaves/t_br.png" alt="" aria-hidden="true" loading="lazy">
-  </div>
-  <div class="sec">
-    <h2 class="ctitle">Our Localities</h2>
-    <p class="csub">Discover prime locations in Bengaluru.</p>
-    <div class="blr"><div class="bimg"><img src="/assets/photos/blr_banner.jpg" alt="Bengaluru skyline with Vidhana Soudha" loading="lazy"></div>
-      <div class="btxt"><h3>Bengaluru</h3><p>A connected, vibrant and enduring place to live.</p><a class="btn line" href="#localities">Explore localities <svg class="i"><use href="#arrow"/></svg></a></div></div>
+    <h2 class="ctitle" id="nbhH">Neighbourhoods</h2>
+    <p class="csub">Explore Devasandra near New BEL Road, Coffee Board Layout, and Kempapura in Hebbal.</p>
+    <div class="nbt" id="nbTiles"></div>
     <img class="lf lf-c" src="/assets/leaves/d_l.png" alt="" aria-hidden="true" loading="lazy">
   </div>
   <div class="bstory"><img class="lf lf-s" src="/assets/leaves/t_l.png" alt="" aria-hidden="true" loading="lazy">
-    <div class="stx"><div class="tag">Our Story <span class="tline"></span></div><h2>Rooted in Bengaluru.<br>Built for Generations.</h2>
-      <p>MATIVIO is a family-owned property brand focused on thoughtfully managed homes and enduring value.</p>
-      <a class="btn line" href="#story">Get to know us <svg class="i"><use href="#arrow"/></svg></a></div>
-    <div class="simg"><img class="only-l" src="/assets/photos/story_l.jpg" alt="" loading="lazy"><img class="only-d" src="/assets/photos/dev_d.jpg" alt="" loading="lazy"></div>
+    <div class="stx"><div class="tag">Our story <span class="tline"></span></div><h2>Owned and looked after by our family</h2>
+      <p>We own the properties listed here and look after them ourselves. When you ask about a home or request a viewing, you’ll speak directly with our family.</p>
+      <a class="btn line" href="#story">Meet the owners <svg class="i"><use href="#arrow"/></svg></a></div>
+    <figure class="simg"><img class="only-l" src="/assets/photos/story_l.jpg" alt="Representative image of a residential building" loading="lazy"><img class="only-d" src="/assets/photos/dev_d.jpg" alt="Representative image of a residential building" loading="lazy"><figcaption class="pcap" id="storyCap"></figcaption></figure>
   </div>
 </section>
 
@@ -861,22 +932,22 @@ img[data-whole]{object-fit:contain!important;background:var(--line)}
 <section data-view="enquire" class="sec">
   <div class="formwrap">
     <a class="back" href="#properties" id="eBack"><svg class="i"><use href="#left"/></svg>Back to property</a>
-    <h1 id="eTitle">Book a viewing</h1>
+    <h1 id="eTitle">Request a viewing</h1>
     <p class="mute" id="eSub" style="margin:.4em 0 0"></p>
     <form class="formcard" id="eForm" name="enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
       <input type="hidden" name="form-name" value="enquiry"><input type="hidden" name="home" id="eHome"><input type="hidden" name="ref" id="eRef"><input type="hidden" name="viewing_type">
       <p hidden><label>Leave this empty <input name="bot-field"></label></p>
       <div class="fld" id="homeF"><label for="eHomeSel">Which home? *</label><select id="eHomeSel"></select><span class="err">Please choose a home.</span></div>
       <div class="fld"><span class="lab">I'd like to</span><div class="seg">
-        <label><input type="radio" name="kind" value="Book a viewing" checked>Book a viewing</label>
+        <label><input type="radio" name="kind" value="Request a viewing" checked>Request a viewing</label>
         <label><input type="radio" name="kind" value="Ask a question">Ask a question</label></div></div>
       <div id="visitF">
       <div class="fld"><span class="lab" id="vtLab">Viewing type</span><div class="seg" role="radiogroup" aria-labelledby="vtLab">
         <label><input type="radio" name="mode" value="In person" checked>In person</label>
         <label><input type="radio" name="mode" value="Video call">Video call (remote)</label></div></div>
-      <div class="fld tsp-fld"><span class="lab" id="tspLab">Choose a day and time *</span>
+      <div class="fld tsp-fld"><span class="lab" id="tspLab">Preferred day and time *</span><p class="tsp-hint" id="tspHint">Choose a preferred time. We’ll contact you to confirm.</p>
         <input type="hidden" id="eDate" name="date"><input type="hidden" id="eSlot" name="slot">
-        <div class="tsp" id="tsp" role="group" aria-labelledby="tspLab"></div>
+        <div class="tsp" id="tsp" role="group" aria-labelledby="tspLab" aria-describedby="tspHint"></div>
         <span class="err">Please choose a day and a time.</span></div>
       </div>
       <div class="fld"><label for="eName">Your name *</label><input id="eName" name="name" autocomplete="name" placeholder="Enter your full name"><span class="err">Please enter your name.</span></div>
@@ -1079,6 +1150,10 @@ const ph=n=>`/assets/photos/${n}.jpg`;
 /* photos shown WHOLE instead of cropped to the frame (renders, tall or square shots): list the photo names here.
    The empty sides continue the photo's own edge colours, row by row, so sky meets sky and trees meet trees. */
 const PHOTO_WHOLE=["cof674","cof674_wide"];
+/* REAL photos of our homes, confirmed by the owner (names without .jpg). Until a home has one, "Available now" shows
+   an honest "photos coming soon" frame, and other images on the home page carry a "Representative image" caption. */
+const PHOTO_CONFIRMED=[];
+const isReal=n=>PHOTO_CONFIRMED.includes(n);
 const wh=src=>PHOTO_WHOLE.some(n=>String(src).endsWith("/"+n+".jpg"))?" data-whole":"";
 const FILL={};
 const fillOf=(img,tall)=>{try{const iw=img.naturalWidth,ih=img.naturalHeight,N=14,c=document.createElement("canvas"),x=c.getContext("2d");
@@ -1093,7 +1168,7 @@ const inr=n=>"₹"+n.toLocaleString("en-IN");
 const rentTxt=p=>p.rent==null?"Price on request":`${p.fromPrice?"from ":""}${inr(p.rent)} / month`;
 const fdate=d=>new Date(d+"T00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"});
 const ST={now:["Available now","b-now"],soon:["Available soon","b-soon"],let:["Currently occupied","b-occ"],reno:["Under renovation","b-reno"],build:["Under construction","b-build"]};
-/* primary call to action by status (spec): now → Book a viewing; soon, reno → Register interest; let → Notify me */
+/* primary call to action by status (spec): now → Request a viewing; soon, reno → Register interest; let → Notify me */
 /* sticky phone CTA: shown only while the page's own action buttons are off screen */
 let ctaIO=null;
 const watchCTA=()=>{ctaIO&&ctaIO.disconnect();const bar=$("#mcta"),els=[...$("#detail").querySelectorAll("[data-pcta]")],seen=new Set();
@@ -1101,7 +1176,7 @@ const watchCTA=()=>{ctaIO&&ctaIO.disconnect();const bar=$("#mcta"),els=[...$("#d
   if(!els.length||!("IntersectionObserver" in window)){set(false);return}
   set(true);ctaIO=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));set(seen.size>0)},{threshold:0});
   els.forEach(e=>ctaIO.observe(e))};
-const CTA=p=>p.status==="now"?{label:"Book a viewing",href:"#visit-"+p.id,icon:"cal"}:{label:p.status==="let"?"Notify me":"Register interest",href:"#interest-"+p.id,icon:"bell"};
+const CTA=p=>p.status==="now"?{label:"Request a viewing",href:"#visit-"+p.id,icon:"cal"}:{label:p.status==="let"?"Notify me":"Register interest",href:"#interest-"+p.id,icon:"bell"};
 const tbc=v=>v===null||v===undefined||v===""?"TBC":v;
 const avail=p=>p.status==="now"?"Available now":p.status==="soon"?(p.from?"From "+fdate(p.from):"Available soon"):p.status==="reno"?"Under renovation":p.status==="build"?"Under construction":"Currently occupied";
 const ic=(n,s="")=>`<svg class="i" ${s}><use href="#${n}"/></svg>`;
@@ -1180,23 +1255,35 @@ const crsl=root=>{const tr=root.querySelector(".crsl-track"),pv=root.querySelect
   tr.addEventListener("keydown",e=>{if(e.target!==tr)return;if(e.key==="ArrowRight"){go(1);e.preventDefault()}else if(e.key==="ArrowLeft"){go(-1);e.preventDefault()}});
   let raf=0;tr.addEventListener("scroll",()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(upd)},{passive:true});
   if("ResizeObserver" in window)new ResizeObserver(upd).observe(tr);addEventListener("load",upd);upd()};
-const HOME_MAX=12;const homeList=sortHomes(P,"rel","").slice(0,HOME_MAX);
+const HOME_MAX=12;const homeList=sortHomes(P.filter(p=>p.status!=="now"),"rel","").slice(0,HOME_MAX);
+/* Available now: confirmed photo (or an honest placeholder), rent, furnishing and parking */
+const availHTML=p=>{const real=[p.card[0],...p.photos.map(x=>typeof x==="string"?x:x.f)].find(isReal);
+  return `<article class="avail"><a class="amedia" href="#p-${p.id}" aria-label="${esc(p.title)}">${real?`<img src="${ph(real)}" alt="${esc(p.title)}" loading="lazy">`:`<span class="nophoto">${ic("home")}<b>Photos of this home are coming soon</b><span>Ask us for recent photos, or request a viewing.</span></span>`}</a>
+  <div class="abody"><span class="badge inline b-now">Available now</span><h3><a href="#p-${p.id}">${esc(p.title)}</a></h3><p class="loc">${ic("pin")}${esc(p.area)}</p>
+  <p class="arent">${esc(rentTxt(p))}</p>
+  <dl class="afacts"><div><dt>Size</dt><dd>${esc(p.bhk)}</dd></div><div><dt>Furnishing</dt><dd>${esc(tbc(p.furn))}</dd></div><div><dt>Parking</dt><dd>${esc(tbc(p.parking))}</dd></div>${p.units?`<div><dt>Units</dt><dd>${esc(p.units)}</dd></div>`:""}</dl>
+  <div class="acts"><a class="btn" href="#visit-${p.id}">${ic("cal")}Request a viewing</a><a class="btn line" href="#p-${p.id}">View details</a></div></div></article>`};
+const nowList=sortHomes(P.filter(p=>p.status==="now"),"rel","");
+$("#availList").innerHTML=nowList.length?nowList.map(availHTML).join(""):`<div class="aempty"><p><b>Nothing is available to rent right now.</b> Our homes are all let or still being built.</p><p>Tell us what you’re looking for and we’ll message you when a home that fits becomes available.</p><a class="btn line" href="#properties" data-alert="">${ic("bell")}Get matching-home alerts</a></div>`;
+$("#ourSec").hidden=!homeList.length;
+queueMicrotask(()=>{$("#nbTiles").innerHTML=LOC.map(l=>`<a class="nbc" href="#loc-${l.id}"><span class="nbi">${ic("pin")}</span><h3>${esc(l.name)}</h3><p>${esc(l.fact||l.tagline||"")}</p><span class="link gold">Explore ${esc(l.name)} ${ic("arrow")}</span></a>`).join("");});/* LOC is defined later in the script */
+{const h=$("#heroCap"),st=$("#storyCap");if(h)h.textContent="Representative image · real photos coming soon";if(st)st.textContent="Representative image"}
 $("#homeGrid").innerHTML=homeList.map(mini).join("");crsl($("#homeCrsl"));
 $(".cmore .link").firstChild.textContent=P.length>HOME_MAX?`View all ${P.length} properties `:"View all properties ";
 
 /* localities */
 const LOC=[
- {id:"devasandra",name:"Devasandra",area:"Devasandra, off New BEL Road, near Mathikere, North Bengaluru",img:"dev_d",
+ {id:"devasandra",fact:"Near Ramaiah Institute of Technology and Ramaiah Memorial Hospital, off New BEL Road.",name:"Devasandra",area:"Devasandra, off New BEL Road, near Mathikere, North Bengaluru",img:"dev_d",
   tagline:"Live close to everything",
   about:"Experience the vibrancy of North Bengaluru in an established residential neighbourhood near New BEL Road. Renowned educational institutions, healthcare facilities, cafés, restaurants and everyday conveniences bring together accessibility, comfort and urban living.",
   hl:[["sprout","Vibrant urban living with education, healthcare and lifestyle conveniences"],["cap","Ramaiah Institute of Technology, Ramaiah Medical College and IISc nearby"],["pin","New BEL Road, M.S. Ramaiah Road and Yeshwanthpur Metro Station"],["home","Ideal for students, researchers, medical professionals, working professionals and families"]],
   seo:"Apartments for rent in Devasandra, Bengaluru, near New BEL Road and MS Ramaiah College. Family-owned homes close to Ramaiah Medical College, IISc and Ramaiah Memorial Hospital."},
- {id:"coffee-board",name:"Coffee Board",area:"Coffee Board Layout, Hebbal Kempapura, North Bengaluru",img:"cof_l",
+ {id:"coffee-board",fact:"Easy access to Embassy Manyata Business Park and the Outer Ring Road.",name:"Coffee Board",area:"Coffee Board Layout, Hebbal Kempapura, North Bengaluru",img:"cof_l",
   tagline:"A neighbourhood to call home",
   about:"Enjoy the charm of an established residential neighbourhood with green spaces and everyday conveniences. With neighbourhood parks, reputed schools, healthcare facilities and access to major business hubs, Coffee Board Layout offers an inviting setting for family living and long-term comfort.",
   hl:[["sprout","Established residential living with green spaces and family-oriented conveniences"],["cap","Jain Heritage School, Vidya Niketan School, Presidency College and Sindhi College nearby"],["bldg","Access to Embassy Manyata Business Park, Kirloskar Business Park and Brigade Magnum"],["home","Ideal for families, working professionals and long-term residential tenants"]],
   seo:"Apartments for rent in Coffee Board Layout, Hebbal. Family apartments in North Bengaluru near Manyata Tech Park, reputed schools and Manipal Hospital Hebbal."},
- {id:"kempapura",name:"Kempapura",area:"Hebbal Kempapura, North Bengaluru",img:"kem_l",
+ {id:"kempapura",fact:"Close to Presidency College and St Mary's College, with BMTC and airport buses on Bellary Road (NH 44).",name:"Kempapura",area:"Hebbal Kempapura, North Bengaluru",img:"kem_l",
   tagline:"Stay connected to opportunity",
   about:"Discover well-connected living within Hebbal's thriving residential and commercial corridor. Access to major technology parks, educational institutions, healthcare facilities and the airport corridor makes Kempapura a convenient location for students and working professionals.",
   hl:[["sprout","Connected living with access to employment and educational opportunities"],["bldg","Embassy Manyata Business Park, Kirloskar Business Park and Brigade Magnum nearby"],["pin","Hebbal Flyover, Outer Ring Road, Bellary Road (NH 44) and the airport corridor"],["home","Ideal for IT professionals, corporate employees, college students and hostel residents"]],
@@ -1324,11 +1411,11 @@ function detail(p){
         <p class="note">*Details marked TBC are being confirmed.</p>
         <div class="amen">${p.amen.map(a=>`<span>${esc(a)}</span>`).join("")}</div></div>
       <div data-tp="ph" hidden>${galleryHTML(p)}</div>
-      <div data-tp="lo" hidden><p class="mute" style="margin-top:0">${esc(p.addr||p.area)}.${p.near?" "+esc(p.near):""}${p.map?"":" The exact address is shared when you book a viewing."}</p>${nbHTML((locOf(p)||{}).id)}
+      <div data-tp="lo" hidden><p class="mute" style="margin-top:0">${esc(p.addr||p.area)}.${p.near?" "+esc(p.near):""}${p.map?"":" The exact address is shared when you request a viewing."}</p>${nbHTML((locOf(p)||{}).id)}
         <div class="dacts" style="margin-top:14px"><a class="link gold" href="${maps}" target="_blank" rel="noopener">Open in Google Maps ${ic("arrow")}</a>${locOf(p)?`<a class="link gold" href="#loc-${locOf(p).id}">About ${esc(p.name)} ${ic("arrow")}</a>`:""}</div></div>
-      <div class="dacts">${p.status==="now"?`<a class="btn" data-pcta href="#visit-${p.id}">${ic("cal")}Book a viewing</a>`:`<a class="btn" data-pcta href="#interest-${p.id}">${ic("bell")}${CTA(p).label}</a>`}${p.status==="let"?"":`<a class="btn line" href="#enquire-${p.id}">Ask a question</a>`}
+      <div class="dacts">${p.status==="now"?`<a class="btn" data-pcta href="#visit-${p.id}">${ic("cal")}Request a viewing</a>`:`<a class="btn" data-pcta href="#interest-${p.id}">${ic("bell")}${CTA(p).label}</a>`}${p.status==="let"?"":`<a class="btn line" href="#enquire-${p.id}">Ask a question</a>`}
       <button class="btn line" type="button" id="share">${ic("share")}Share</button></div>
-      ${p.status==="now"||p.status==="soon"?`<div class="vv">${ic("video")}<span>Relocating to Bengaluru? <a href="#video-${p.id}">Book a video-call viewing</a> and we'll walk you through the home live.</span></div>`:""}
+      ${p.status==="now"||p.status==="soon"?`<div class="vv">${ic("video")}<span>Relocating to Bengaluru? <a href="#video-${p.id}">Request a video-call viewing</a> and we'll walk you through the home live.</span></div>`:""}
       ${p.status==="now"?"":`<form class="notify" id="nForm" novalidate><b>${ic("bell",'style="color:var(--accent);vertical-align:-3px;margin-right:6px"')}${p.status==="let"?"Currently occupied. Want to know first?":p.status==="build"?"Under construction. Register your interest":p.status==="reno"?"Under renovation. Register your interest":"Available soon. Register your interest"}</b>
         <span class="mute" style="font-size:14px">We'll message you the day ${esc(p.name)} is ready to view.</span>
         <div class="row"><input id="nName" placeholder="Your name *" autocomplete="name" aria-label="Your name"><div class="tel"><select class="cc" id="nCC" aria-label="Country code"><option value="+91">+91 IN</option><option value="+974">+974 QA</option><option value="+971">+971 AE</option><option value="+966">+966 SA</option><option value="+965">+965 KW</option><option value="+968">+968 OM</option><option value="+973">+973 BH</option><option value="+44">+44 UK</option><option value="+1">+1 US/CA</option><option value="+61">+61 AU</option><option value="+65">+65 SG</option><option value="+49">+49 DE</option></select><input id="nPhone" type="tel" placeholder="Mobile number *" inputmode="tel" autocomplete="tel-national" aria-label="Mobile number"></div><input id="nEmail" type="email" placeholder="Email (optional)" aria-label="Email"><button class="btn" data-pcta type="submit" style="min-height:48px">${p.status==="let"?"Notify me":"Register interest"}</button></div>
@@ -1409,7 +1496,7 @@ function lbClose(){const d=LB.el;if(!d||d.hidden)return;const done=()=>{d.hidden
 let pv=null;
 const loadPano=()=>window.pannellum?Promise.resolve():new Promise((res,rej)=>{const l=document.createElement("link");l.rel="stylesheet";l.href="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css";document.head.append(l);
   const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js";sc.onload=res;sc.onerror=rej;document.head.append(sc)});
-const soon=(p,icon,title,text)=>`<div class="soonph"><img src="${ph(p.photos[0])}" alt=""><div>${ic(icon)}<b>${title}</b><p>${text}</p>${p.status!=="let"?`<a class="btn" href="#video-${p.id}" style="margin-top:16px;min-height:44px">${ic("video")}Book a video-call viewing</a>`:""}</div></div>`;
+const soon=(p,icon,title,text)=>`<div class="soonph"><img src="${ph(p.photos[0])}" alt=""><div>${ic(icon)}<b>${title}</b><p>${text}</p>${p.status!=="let"?`<a class="btn" href="#video-${p.id}" style="margin-top:16px;min-height:44px">${ic("video")}Request a video-call viewing</a>`:""}</div></div>`;
 function media(p,m){
   $$(".mtabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
   const alt=$("#alt"),gal=$("#gal");if(pv){try{pv.destroy()}catch(e){}pv=null}
@@ -1419,7 +1506,7 @@ function media(p,m){
   if(m==="vid"){
     alt.innerHTML=p.youtube?`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(p.youtube)}?rel=0" title="${esc(p.name)} video tour" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
       :p.video?`<video src="${esc(A(p.video))}" poster="${ph(p.photos[0])}" controls playsinline preload="metadata"></video>`
-      :soon(p,"play","Video tour coming soon",`We're filming a short walk-through of ${esc(p.name)}. Book a viewing to see it in person.`);return}
+      :soon(p,"play","Video tour coming soon",`We're filming a short walk-through of ${esc(p.name)}. Request a viewing to see it in person.`);return}
   if(!p.tour.length){alt.innerHTML=soon(p,"r360","360° tour coming soon",`Soon you'll be able to walk through ${esc(p.name)} room by room, from the entrance to the balcony.`);return}
   alt.innerHTML=`<div id="pano"></div>${p.tour.length>1?`<div class="scenes">${p.tour.map((t,i)=>`<button type="button" data-sc="s${i}" aria-pressed="${!i}">${esc(t.title)}</button>`).join("")}</div>`:""}`;
   loadPano().then(()=>{const scenes={};p.tour.forEach((t,i)=>scenes["s"+i]={title:t.title,type:"equirectangular",panorama:A(t.src),autoLoad:true});
@@ -1433,7 +1520,7 @@ const phoneOf=(ccSel,inSel)=>{const raw=$(inSel).value.trim();let cc=$(ccSel).va
   const ok=cc==="+91"?/^[6-9]\d{9}$/.test(d):/^\d{6,14}$/.test(d);return{ok,value:cc+" "+d}};
 /* ---- where enquiries go: Supabase (table public.enquiries, insert-only for the public key), else Netlify Forms ----
    SUPA.key is the project's PUBLISHABLE (anon) key, which is safe in the page by design. Never put the secret/service_role key here. */
-const SUPA={url:"https://fbfyatqtpywmahsojhgk.supabase.co",key:""};
+const SUPA={url:"https://ctzlfdfshdbhkydmwuss.supabase.co",key:"sb_publishable_s9ilTrx3yBfmuI_OjVe-mg_5g2WZXPm"};
 const SUPA_COLS=["home","ref","kind","viewing_type","slot","name","phone","email","message","locality","size","budget","move_in"];
 const toSupa=async(form,data)=>{if(!SUPA.url||!SUPA.key)return false;const row={form,page:(location.pathname+location.hash).slice(0,300)};
   for(const k of SUPA_COLS)if(data[k]!=null&&data[k]!=="")row[k]=String(data[k]);if(data.date)row.viewing_date=String(data.date);
@@ -1443,7 +1530,7 @@ const sendForm=async(form,data)=>await toSupa(form,data)||await toNetlify(form,d
 
 /* enquiry */
 let cur=null;
-const kindSync=()=>{const v=$("#eForm").querySelector("input[name=kind]:checked").value==="Book a viewing";$("#visitF").hidden=!v;$("#eTitle").textContent=v?"Book a viewing":"Ask about this home";
+const kindSync=()=>{const v=$("#eForm").querySelector("input[name=kind]:checked").value==="Request a viewing";$("#visitF").hidden=!v;$("#eTitle").textContent=v?"Request a viewing":"Ask about this home";
   $("#eBtn").firstChild.textContent=v?"Request viewing ":"Send enquiry ";$("#eMsgL").textContent=v?"Message (optional)":"Message *"};
 $$("#eForm input[name=kind]").forEach(r=>r.addEventListener("change",kindSync));
 const tmr=()=>{const d=new Date(Date.now()+864e5);return d.toISOString().slice(0,10)};
@@ -1451,12 +1538,12 @@ const open=P.filter(x=>x.status==="now"||x.status==="soon");
 $("#eHomeSel").innerHTML=`<option value="">Choose a home</option>`+open.map(x=>`<option value="${x.id}">${esc(x.title)} · ${x.bhk} · ${rentTxt(x)}</option>`).join("");
 const subOf=p=>`${p.title} · ${p.bhk} · ${rentTxt(p)}`;
 $("#eHomeSel").addEventListener("change",e=>{cur=P.find(x=>x.id===e.target.value)||null;$("#eSub").textContent=cur?subOf(cur):"Choose a home and a time that suits you."});
-function enquire(p,visit){$("#eForm").classList.remove("rev");if(typeof tspReset==="function"&&!$("#eDate").value)tspReset();$("#eForm").querySelector(`input[value="${visit?"Book a viewing":"Ask a question"}"]`).checked=true;$("#eDate").min=tmr();kindSync();$$("#eForm .fld").forEach(f=>f.classList.remove("bad"));
+function enquire(p,visit){$("#eForm").classList.remove("rev");if(typeof tspReset==="function"&&!$("#eDate").value)tspReset();$("#eForm").querySelector(`input[value="${visit?"Request a viewing":"Ask a question"}"]`).checked=true;$("#eDate").min=tmr();kindSync();$$("#eForm .fld").forEach(f=>f.classList.remove("bad"));
   cur=p;$("#homeF").hidden=!!p;$("#eHomeSel").value=p?p.id:"";$("#eSub").textContent=p?subOf(p):"Choose a home and a time that suits you.";$("#eBack").href=p?"#p-"+p.id:"#properties";$("#eBack").lastChild.textContent=p?"Back to property":"Back to properties"}
 const bad=(id,b)=>{const el=$(id),f=el.closest(".fld");f.classList.toggle("bad",b);const t=el.type==="hidden"?f.querySelector("[role=group]")||el:el,er=f.querySelector(".err");if(er){er.id=er.id||(el.id+"Err");const d=new Set((t.getAttribute("aria-describedby")||"").split(" ").filter(Boolean));b?d.add(er.id):d.delete(er.id);d.size?t.setAttribute("aria-describedby",[...d].join(" ")):t.removeAttribute("aria-describedby")}t.setAttribute("aria-invalid",b?"true":"false");return b};
 let pend=null;
 $("#eForm").addEventListener("submit",e=>{e.preventDefault();
-  const visit=$("#eForm").querySelector("input[name=kind]:checked").value==="Book a viewing";
+  const visit=$("#eForm").querySelector("input[name=kind]:checked").value==="Request a viewing";
   const mode=$("#eForm").querySelector("input[name=mode]:checked").value;
   const name=$("#eName").value.trim(),PH=phoneOf("#eCC","#ePhone"),phone=PH.value,email=$("#eEmail").value.trim(),msg=$("#eMsg").value.trim(),date=$("#eDate").value,slot=$("#eSlot").value;
   if(!cur){bad("#eHomeSel",true);$("#eHomeSel").focus();return}bad("#eHomeSel",false);
@@ -1464,7 +1551,7 @@ $("#eForm").addEventListener("submit",e=>{e.preventDefault();
   if(errs.some(Boolean)){$("#eForm .bad input,#eForm .bad textarea,#eForm .bad select")?.focus();return}
   const when=visit?new Date(date+"T00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})+", "+slot:"";
   pend={visit,mode,name,phone,email,msg,date,slot,when,home:cur};
-  const rows=[["Home",`${cur.name} · ${cur.bhk}`],["Request",visit?"Book a viewing":"Ask a question"],...(visit?[["Viewing",mode],["Preferred",when]]:[]),["Name",name],["Mobile",pend.phone],...(email?[["Email",email]]:[]),...(msg?[["Message",msg]]:[])];
+  const rows=[["Home",`${cur.name} · ${cur.bhk}`],["Request",visit?"Request a viewing":"Ask a question"],...(visit?[["Viewing",mode],["Preferred",when]]:[]),["Name",name],["Mobile",pend.phone],...(email?[["Email",email]]:[]),...(msg?[["Message",msg]]:[])];
   $("#eReview").innerHTML=`<h3 style="font-size:26px">Check your details</h3><dl class="rvl">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
     <div class="dacts" style="margin-top:0"><button class="btn" type="button" id="eConfirm" style="flex:1">${visit?"Confirm viewing request":"Send enquiry"} ${ic("arrow")}</button><button class="btn line" type="button" id="eEdit">Edit</button></div>${CONSENT}`;
   $("#eForm").classList.add("rev");$("#eTitle").textContent="Review your request";$("#eForm").scrollIntoView({block:"start"});
@@ -1477,7 +1564,7 @@ $("#eForm").addEventListener("click",async e=>{
   const b=$("#eConfirm"),bl=b.innerHTML;b.disabled=true;b.style.opacity=.7;b.setAttribute("aria-busy","true");b.textContent="Sending…";
   const {visit,mode,name,phone,email,msg,date,slot,when,home}=pend;
   const ref="MTV-"+String(Math.floor(1000+Math.random()*9000));
-  const ok=await sendForm("enquiry",{home:`${home.name} (${home.bhk}, ${home.area})`,ref,kind:visit?"Book a viewing":"Ask a question",viewing_type:visit?mode:"",date:visit?date:"",slot:visit?slot:"",name,phone,email,message:msg});
+  const ok=await sendForm("enquiry",{home:`${home.name} (${home.bhk}, ${home.area})`,ref,kind:visit?"Request a viewing":"Ask a question",viewing_type:visit?mode:"",date:visit?date:"",slot:visit?slot:"",name,phone,email,message:msg});
   b.disabled=false;b.style.opacity="";b.removeAttribute("aria-busy");b.innerHTML=bl;
   const body=`${visit?"Viewing request":"Enquiry"} ${ref}\nHome: ${home.name} (${home.bhk}, ${home.area})${visit?"\nViewing: "+mode+"\nPreferred: "+when:""}\nName: ${name}\nPhone: ${phone}${email?"\nEmail: "+email:""}${msg?"\nMessage: "+msg:""}`;
   const wa=CONTACT.whatsapp?`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(body)}`:"";
@@ -1512,7 +1599,7 @@ function tspRender(focus){
     <div class="tsp-when" id="tspDay">${long(day.dt)}</div>
     ${freeCount(day)?`<div class="tsp-slots" role="radiogroup" aria-labelledby="tspDay">${slots.map((x,i)=>`<button type="button" role="radio" class="tsp-slot" aria-checked="${i===checked}" ${x.available?"":"disabled"} tabindex="${i===stop?0:-1}" data-si="${i}">${t12(x.time)}${x.available?"":'<span class="sr">, unavailable</span>'}</button>`).join("")}</div>`
       :`<p class="tsp-none">${day.closed?"No viewings on this day.":"No times left on this day."} Try another day.</p>`}
-    <p class="tsp-zone">Times shown in ${VIEWING.zone}. We'll call to confirm.</p>`;
+    <p class="tsp-zone">Times are in ${VIEWING.zone}.</p>`;
   if(focus==="day")box.querySelector(`.tsp-day[data-di="${TSP.di}"]`)?.focus();
   if(focus==="slot")box.querySelector('.tsp-slot[aria-checked="true"]')?.focus();
   const strip=box.querySelector(".tsp-days"),cur=strip.querySelector(`[data-di="${TSP.di}"]`);if(cur&&focus!==false)cur.scrollIntoView({block:"nearest",inline:"nearest"});
@@ -1573,6 +1660,7 @@ function route(){
   else if(h.startsWith("loc-")){l=LOC.find(x=>x.id===h.slice(4));v=l?"locality":"notfound"}
   else if(h==="book"){v="enquire";vis=true}
   else if(h==="thanks")v=$("#done").innerHTML?"thanks":"properties";
+  else if(h==="available"){v="home";setTimeout(()=>$("#availSec").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}),30)}
   else v=VIEWS.includes(h)?h:"notfound";
   $("#nfTitle").textContent=miss?"This home isn't listed anymore":"This page isn't here";
   $("#nfText").textContent=miss?"It may have been let or removed. Take a look at the homes available now.":"The link may be old, or the page may have moved.";
@@ -1583,7 +1671,7 @@ function route(){
   $$("[data-nav][aria-current]").forEach(a=>a.setAttribute("aria-current","page"));
   {const md=document.querySelector('meta[name="description"]');md.dataset.d=md.dataset.d||md.content;md.content=(p&&(p.seo||((locOf(p)||{}).seo)))||(l&&l.seo)||md.dataset.d}
   document.title=(p?p.title+" · ":l?l.name+" · ":v==="privacy"?"Privacy · ":v==="terms"?"Terms · ":v==="notfound"?"Not found · ":"")+"Mativio — Homes for Rent";
-  if(!h.startsWith("interest-"))scrollTo({top:0});
+  if(!h.startsWith("interest-")&&h!=="available")scrollTo({top:0});
 }
 /* ---- Gentle scroll reveal, inspired by 21st.dev "Reveal" (klyv-ui), vanilla; off under reduced motion ---- */
 const RV_SEL=".pillars>div,#homeGrid>*,.blr,.bstory,[data-view=story] .story>*,.ltiles>*,#locList>*,#locPage .nbg>div,[data-view=localities] .sec>*:not(h1):not(.tag)";
@@ -1592,6 +1680,15 @@ const rvIO=rvOn?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)
 const reveal=()=>{if(!rvOn)return;document.querySelectorAll(RV_SEL).forEach(el=>{if(el.classList.contains("rv"))return;const i=[...el.parentElement.children].indexOf(el);el.style.setProperty("--rvd",(i%4)*70+"ms");el.classList.add("rv");rvIO.observe(el)})};
 if(rvOn){document.documentElement.classList.add("rvon");let rvT;new MutationObserver(()=>{clearTimeout(rvT);rvT=setTimeout(reveal,30)}).observe($("main"),{childList:true,subtree:true})}
 addEventListener("hashchange",route);route();reveal();
+/* ---- gentle parallax: framed photos drift slower, botanical leaves drift faster (depth); off under reduced motion ----
+   [selector, speed, max px, framed]. Framed photos are scaled up 12% (.pxs) and drift at most 6% of their frame's height, so their edges never show. */
+const PX=[[".hero .shot img,.mhero img",-.1,30,1],[".bimg img,.simg img",-.08,30,1],[".lf-a,.lf-m",.16,80,0],[".lf-c,.lf-s",.1,80,0],[".lf-b",.12,80,0]];
+let pxEls=[],pxRaf=0;
+const pxCollect=()=>{pxEls=[];for(const [sel,sp,max,fr] of PX)document.querySelectorAll(sel).forEach(el=>{if(fr)el.classList.add("pxs");pxEls.push([el,sp,max,fr?el.closest(".shot,.mhero,.bimg,.simg")||el:el])})};
+const pxRun=()=>{pxRaf=0;const vh=innerHeight;for(const [el,sp,max,box] of pxEls){const r=box.getBoundingClientRect();if(!r.height||r.bottom<-200||r.top>vh+200)continue;
+  const m=box===el?max:Math.min(max,r.height*.06-1),y=Math.max(-m,Math.min(m,(r.top+r.height/2-vh/2)*sp));el.style.translate=`0 ${y.toFixed(1)}px`}};
+const pxReq=()=>{if(!pxRaf)pxRaf=requestAnimationFrame(pxRun)};
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){pxCollect();addEventListener("scroll",pxReq,{passive:true});addEventListener("resize",pxReq);addEventListener("hashchange",()=>setTimeout(()=>{pxCollect();pxRun()},60));pxRun()}
 $("#skip").addEventListener("click",e=>{e.preventDefault();const h=document.querySelector("[data-view].on h1, [data-view].on h2");if(h){h.tabIndex=-1;h.focus()}});
 }
 </script>
