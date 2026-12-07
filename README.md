@@ -118,7 +118,9 @@ The scripts block Google Fonts, so screenshots use fallback fonts; computed size
   - Field length limits, a phone or email is required, and at most 5 submissions per phone or email in 10 minutes.
 - **Read enquiries:** Supabase dashboard → Table Editor → `enquiries` (sort by `created_at`). Update `status` there until the Phase 2 admin panel exists.
 - **Website config:** `SUPA` in `index.html` holds the URL and the **publishable (anon) key**, which is public by design. **Never put the secret / `service_role` key in the repo or the page.** While `SUPA.key` is empty, forms go to Netlify Forms only.
-- **Email alerts:** not set up yet. Planned: a Database Webhook or Edge Function on insert, sending through an email service such as Resend. That provider's API key is kept as a Supabase secret, never in the repo.
+- **Email alerts (Resend):** `supabase/functions/notify-enquiry` emails each new enquiry. The trigger `public.enquiries_notify()` (migration `20261207090000_enquiry_alerts.sql`) calls it through `pg_net` after every insert, with a shared secret from **Supabase Vault** (`enquiry_webhook_secret`). The function checks it against its `ENQUIRY_WEBHOOK_SECRET`. The trigger is asynchronous and never blocks or fails an enquiry.
+  - **Function secrets** (Supabase → Edge Functions → Secrets): `RESEND_API_KEY`, `ALERT_TO` (your email; comma-separated for several), optional `ALERT_FROM` (needs a verified Resend domain; until then Resend's onboarding sender only delivers to your Resend account's email), and `ENQUIRY_WEBHOOK_SECRET`.
+  - **Deploy:** `npx supabase functions deploy notify-enquiry --remote=ctzlfdfshdbhkydmwuss --use-api --no-verify-jwt`. JWT is off because the trigger authenticates with the shared secret.
 - **Test the rules locally** without touching the live project: Postgres 16 with `anon` and `authenticated` roles, then run the migration and try inserts and reads as `anon`.
 
 ## Netlify configuration
