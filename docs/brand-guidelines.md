@@ -58,3 +58,7 @@ The first brand draft suggested Jost for body text; it was replaced by Manrope p
 ## Brand elements
 
 Four trust pillars (home page): **Family-Owned**, **Thoughtfully Managed**, **Bengaluru Rooted**, **Built for Generations**, each with an icon and a one-line description. Board icon set: Properties, Land, Partnerships, Legacy.
+
+## Voice on the home page (Dec 2026)
+
+Plain and first person, from the family: "We’re a Bengaluru family renting out homes we own." Say what's true and practical: what's available, the rent, furnishing, parking, nearby landmarks. Avoid brand claims ("Built for Generations", "Thoughtfully Managed") as page copy. Viewing requests are **requests**: say "Request a viewing", never "Book", until the owner confirms a time. Label representative images as such.

@@ -35,7 +35,7 @@ const photoName = x => (typeof x === "string" ? x : x.f);
 const abs = path => SITE + path;
 const photoUrl = n => `/assets/photos/${n}.jpg`;
 const locOf = p => LOC.find(l => l.name === p.name);
-const cta = p => (p.status === "now" ? { label: "Book a viewing", href: `/#visit-${p.id}` } : { label: p.status === "let" ? "Notify me" : "Register interest", href: `/#interest-${p.id}` });
+const cta = p => (p.status === "now" ? { label: "Request a viewing", href: `/#visit-${p.id}` } : { label: p.status === "let" ? "Notify me" : "Register interest", href: `/#interest-${p.id}` });
 const best = list => [...list].filter(p => p.status !== "let")
   .sort((a, b) => RANK[a.status] - RANK[b.status] || (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || String(b.listed || b.added || "").localeCompare(String(a.listed || a.added || "")))[0];
 const ld = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;

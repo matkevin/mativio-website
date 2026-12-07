@@ -15,7 +15,7 @@ Working rules for contributors and Claude Code are in **`CLAUDE.md`**.
 - One shareable link per home (`/homes/<id>/`) with a rich WhatsApp/social preview.
 - Search, filters, sort, grid/list view and paging for many listings.
 - Property details: gallery with lightbox, 360° tour and video tabs (content pending), amenities, location with Google Maps link, neighbourhood guide.
-- Book a viewing (in person or video call, day + time slot in IST), ask a question, notify me / register interest, "not finding the right home?" requirement alerts, contact form.
+- Request a viewing (in person or video call, preferred day + time in IST; the family calls to confirm), ask a question, notify me / register interest, "not finding the right home?" requirement alerts, contact form.
 - Locality pages, Our Story, Privacy Policy, Terms of Use, 404, offline and loading states.
 - Light (default) and dark themes, remembered per visitor.
 
@@ -150,6 +150,8 @@ Do this only when the owner says the site is ready for real tenants. Batch it in
 - **`NB`**: neighbourhood guide by locality (owner's verified master list; **no distances** until measured).
 - **`VIEWING`**: `days` ahead (14), `closed` weekdays (0 = Sunday), `times` (24 h), `taken` slots (`"YYYY-MM-DD HH:MM"`), `zone` (IST).
 - Photos: put JPGs in `assets/photos/` and refer to them without `.jpg`.
+- **`PHOTO_CONFIRMED`** (next to `ph()`): names of **real photos of our homes** that the owner has confirmed. Until a home has one, the home page's Available now card shows "Photos of this home are coming soon", and other home-page images are captioned "Representative image". Add photo names here as real photos arrive.
+- **`LOC[].fact`:** one verified, practical detail per locality (landmark or transport, no distances), shown on the home page's Neighbourhoods cards. Use only items from the owner's verified list in `docs/property-data.md`.
 - **`PHOTO_WHOLE`** (next to `ph()`): photo names that must be shown **whole** instead of cropped to the frame, for architect's renders, elevations, floor-plan-like images, or tall or square shots. Example: `["cof674","cof674_wide"]`. The empty sides continue the photo's own edge colours, so the frame keeps its size and the grid stays even. Normal camera photos look best cropped, so leave them out.
 
 ## Routes (hash links)
