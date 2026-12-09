@@ -20,6 +20,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://ctzlfdfshdbhkydmwuss.supabase.co">
+<script>/* Photos are served from Supabase Storage; if one fails, use the identical copy in /assets/photos. */window.PHOTO_CDN="https://ctzlfdfshdbhkydmwuss.supabase.co/storage/v1/object/public/site-assets/photos/";addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.src.startsWith(PHOTO_CDN))t.src="/assets/photos/"+t.src.slice(PHOTO_CDN.length)},true);</script>
 <script>try{const t=localStorage.getItem("mativio-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 /* VOICE: warm, assured family landlord: heritage, not hype.
@@ -202,8 +204,11 @@ select,input,textarea{font:16px "DM Sans",system-ui,sans-serif;color:var(--ink)}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
 .spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;margin:16px 0;font-size:15px}
 .spec dt{color:var(--mute)}.spec dd{margin:0 0 10px;font-weight:600}
-.amen{display:flex;flex-wrap:wrap;gap:8px}
-.amen span{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.amh{margin:18px 0 10px;font-size:15px}
+.amen{display:flex;flex-wrap:wrap;gap:10px 22px;list-style:none;margin:0;padding:0}
+.amen li{display:flex;align-items:center;gap:10px;font-size:14px}
+.mi{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}.mi svg.i{width:18px;height:18px}
+.mi.sm{width:28px;height:28px}.mi.sm svg.i{width:15px;height:15px}
 .thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .thumbs button{padding:0;border:0;border-radius:14px;overflow:hidden;cursor:pointer;aspect-ratio:4/3}
 .thumbs img{width:100%;height:100%;object-fit:cover}
@@ -292,7 +297,8 @@ body[data-v=property].cta-on footer::after{content:"";display:block;height:calc(
 .nbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px;margin-top:6px}
 .nbg>div{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--card)}
 .nbg h4{margin:0 0 6px;display:flex;gap:10px;align-items:center;font-size:15px}.nbg h4 svg.i{color:var(--accent)}
-.nbg ul{margin:0;padding-left:18px;color:var(--mute);font-size:14px}.nbg li{margin:3px 0}
+.nbg ul{margin:0;padding-left:18px;color:var(--mute);font-size:14px}.nbg li{margin:3px 0}.nbg li::marker{color:var(--accent)}
+.nbg h4{margin-bottom:10px}
 .vv{display:flex;gap:14px;align-items:center;border:1px dashed var(--accent);border-radius:18px;padding:14px 18px;margin-top:18px;font-size:15px}
 .vv svg.i{color:var(--accent);width:28px;height:28px}.vv a{color:var(--accent);font-weight:600}
 .hl{list-style:none;padding:0;margin:18px 0;display:grid;gap:12px}
@@ -754,6 +760,7 @@ figure.shot,figure.simg{margin:0}
 .nbc h3{font-size:clamp(26px,2.2vw,30px)}
 .nbc p{margin:0;color:var(--mute);font-size:15.5px;line-height:1.55}
 .nbc .link{margin-top:auto;padding-top:6px}
+.nby{display:flex;flex-wrap:wrap;gap:8px 14px;list-style:none;margin:2px 0 0;padding:0}.nby li{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--mute)}
 @media(max-width:1023px){.nbt{grid-template-columns:1fr}.nbc{padding:22px 20px}}
 /* Our story */
 .simg .pcap{right:14px;bottom:14px}
@@ -804,6 +811,14 @@ figure.shot,figure.simg{margin:0}
 <symbol id="gem" viewBox="0 0 24 24"><path d="M6 4h12l3.5 5L12 20.5 2.5 9z"/><path d="M2.5 9h19M9 4 7.5 9 12 20.5 16.5 9 15 4"/></symbol>
 <symbol id="vgrid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
 <symbol id="vlist" viewBox="0 0 24 24"><rect x="4" y="4.5" width="5" height="5" rx="1.2"/><rect x="4" y="14.5" width="5" height="5" rx="1.2"/><path d="M12 6h8M12 9h5M12 16h8M12 19h5"/></symbol>
+<symbol id="bike" viewBox="0 0 24 24"><circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16 9 9h6.5l3 7M9 9 7.5 6H6m6.5 10L9 9m6.5 0L17 6h2"/></symbol>
+<symbol id="zap" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6.5L10.5 21 19 10.5h-6.5z"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 3.5S6 10 6 14.5a6 6 0 0 0 12 0C18 10 12 3.5 12 3.5z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+<symbol id="cctv" viewBox="0 0 24 24"><path d="m3 8 12.5-4 2 6.5L5 14.5z"/><path d="m17 9.5 3.5-1.2 1 3.2-3.6 1.1M9 13v4H4.5m-1.5-3v6"/></symbol>
+<symbol id="rail" viewBox="0 0 24 24"><path d="M3 9h18M3 19h18M5.5 9v10M9.5 9v10M14.5 9v10M18.5 9v10M7 9V5h10v4"/></symbol>
+<symbol id="dine" viewBox="0 0 24 24"><path d="M6 3v6a2.5 2.5 0 0 0 5 0V3M8.5 3v18M17 21V3c-2.2 1.2-3.5 3.8-3.5 7.5V14H17"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 3.5 13.9 10l6.6 2-6.6 2L12 20.5 10.1 14l-6.6-2 6.6-2z"/><path d="M19 3.5v3m-1.5-1.5h3"/></symbol>
+<symbol id="wc" viewBox="0 0 24 24"><path d="M6 3h5v6.5H6zM4 9.5h15a6.5 6.5 0 0 1-6.5 6.5H11l1 5H7l1-5.3A5.6 5.6 0 0 1 4 9.5z"/></symbol>
 <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
 </svg>
 
@@ -854,7 +869,7 @@ figure.shot,figure.simg{margin:0}
       <p class="sub">We’re a Bengaluru family renting out homes we own. See what’s available and arrange a viewing directly with us.</p>
       <div class="ctas"><a class="btn" href="#available">See available homes <svg class="i"><use href="#arrow"/></svg></a><a class="link know" href="#story">Meet the owners</a></div>
     </div>
-    <figure class="shot hshot"><img class="only-l" src="/assets/photos/hero_light.jpg" alt="Representative image of a residential building among trees"><img class="only-d" src="/assets/photos/hero_light.jpg" alt="Representative image of a residential building among trees">
+    <figure class="shot hshot"><img class="only-l" src="https://ctzlfdfshdbhkydmwuss.supabase.co/storage/v1/object/public/site-assets/photos/hero_light.jpg" alt="Representative image of a residential building among trees"><img class="only-d" src="https://ctzlfdfshdbhkydmwuss.supabase.co/storage/v1/object/public/site-assets/photos/hero_light.jpg" alt="Representative image of a residential building among trees">
       <figcaption class="pcap" id="heroCap"></figcaption></figure>
   </div>
   <div class="sec" id="availSec" aria-labelledby="availH">
@@ -879,7 +894,7 @@ figure.shot,figure.simg{margin:0}
     <div class="stx"><div class="tag">Our story <span class="tline"></span></div><h2>Owned and looked after by our family</h2>
       <p>We own the properties listed here and look after them ourselves. When you ask about a home or request a viewing, you’ll speak directly with our family.</p>
       <a class="btn line" href="#story">Meet the owners <svg class="i"><use href="#arrow"/></svg></a></div>
-    <figure class="simg"><img class="only-l" src="/assets/photos/story_l.jpg" alt="Representative image of a residential building" loading="lazy"><img class="only-d" src="/assets/photos/dev_d.jpg" alt="Representative image of a residential building" loading="lazy"><figcaption class="pcap" id="storyCap"></figcaption></figure>
+    <figure class="simg"><img class="only-l" src="https://ctzlfdfshdbhkydmwuss.supabase.co/storage/v1/object/public/site-assets/photos/story_l.jpg" alt="Representative image of a residential building" loading="lazy"><img class="only-d" src="https://ctzlfdfshdbhkydmwuss.supabase.co/storage/v1/object/public/site-assets/photos/dev_d.jpg" alt="Representative image of a residential building" loading="lazy"><figcaption class="pcap" id="storyCap"></figcaption></figure>
   </div>
 </section>
 
@@ -968,7 +983,7 @@ figure.shot,figure.simg{margin:0}
 <!-- STORY -->
 <section data-view="story" class="sec">
   <div class="story">
-    <div class="shot"><img class="only-l" src="/assets/photos/cof_l.jpg" alt="Leafy walkway beside a Mativio building"><img class="only-d" src="/assets/photos/dev_d.jpg" alt="Mativio building among trees"></div>
+    <div class="shot"><img class="only-l" src="https://ctzlfdfshdbhkydmwuss.supabase.co/storage/v1/object/public/site-assets/photos/cof_l.jpg" alt="Leafy walkway beside a Mativio building"><img class="only-d" src="https://ctzlfdfshdbhkydmwuss.supabase.co/storage/v1/object/public/site-assets/photos/dev_d.jpg" alt="Mativio building among trees"></div>
     <div>
       <div class="tag rule" style="margin-bottom:22px">Our Story</div>
       <h1>Rooted in Bengaluru. Built for Generations.</h1>
@@ -1136,7 +1151,7 @@ const P=[
 ];
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const ph=n=>`/assets/photos/${n}.jpg`;
+const ph=n=>`${PHOTO_CDN}${n}.jpg`;
 /* photos shown WHOLE instead of cropped to the frame (renders, tall or square shots): list the photo names here.
    The empty sides continue the photo's own edge colours, row by row, so sky meets sky and trees meet trees. */
 const PHOTO_WHOLE=["cof674","cof674_wide"];
@@ -1170,6 +1185,10 @@ const CTA=p=>p.status==="now"?{label:"Request a viewing",href:"#visit-"+p.id,ico
 const tbc=v=>v===null||v===undefined||v===""?"TBC":v;
 const avail=p=>p.status==="now"?"Available now":p.status==="soon"?(p.from?"From "+fdate(p.from):"Available soon"):p.status==="reno"?"Under renovation":p.status==="build"?"Under construction":"Currently occupied";
 const ic=(n,s="")=>`<svg class="i" ${s}><use href="#${n}"/></svg>`;
+/* Mini icon badge + amenity icon lookup (first match wins) */
+const mi=(n,sm)=>`<span class="mi${sm?" sm":""}" aria-hidden="true">${ic(n)}</span>`;
+const AMI=[[/bike/i,"bike"],[/parking/i,"car"],[/bath/i,"bath"],[/toilet|\bwc\b/i,"wc"],[/balcon/i,"rail"],[/power/i,"zap"],[/water/i,"drop"],[/cctv/i,"cctv"],[/dining|meal|food/i,"dine"],[/rooms?\b|bhk|\bhk\b/i,"bed"],[/new building/i,"spark"],[/whole unit|leased/i,"key"]];
+const amIc=a=>(AMI.find(([r])=>r.test(a))||[0,"check"])[1];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2800)};
 $("#yr").textContent=new Date().getFullYear();
@@ -1256,7 +1275,7 @@ const availHTML=p=>{const real=[p.card[0],...p.photos.map(x=>typeof x==="string"
 const nowList=sortHomes(P.filter(p=>p.status==="now"),"rel","");
 $("#availList").innerHTML=nowList.length?nowList.map(availHTML).join(""):`<div class="aempty"><p><b>Nothing is available to rent right now.</b> Our homes are all let or still being built.</p><p>Tell us what you’re looking for and we’ll message you when a home that fits becomes available.</p><a class="btn line" href="#properties" data-alert="">${ic("bell")}Get matching-home alerts</a></div>`;
 $("#ourSec").hidden=!homeList.length;
-queueMicrotask(()=>{$("#nbTiles").innerHTML=LOC.map(l=>`<a class="nbc" href="#loc-${l.id}"><span class="nbi">${ic("pin")}</span><h3>${esc(l.name)}</h3><p>${esc(l.fact||l.tagline||"")}</p><span class="link gold">Explore ${esc(l.name)} ${ic("arrow")}</span></a>`).join("");});/* LOC is defined later in the script */
+queueMicrotask(()=>{$("#nbTiles").innerHTML=LOC.map(l=>`<a class="nbc" href="#loc-${l.id}"><span class="nbi">${ic("pin")}</span><h3>${esc(l.name)}</h3><p>${esc(l.fact||l.tagline||"")}</p>${(NB[l.id]||[]).length?`<ul class="nby" aria-label="What's nearby">${NB[l.id].map(([i,t])=>`<li>${mi(i,1)}${t.split(" and ")[0]}</li>`).join("")}</ul>`:""}<span class="link gold">Explore ${esc(l.name)} ${ic("arrow")}</span></a>`).join("");});/* LOC is defined later in the script */
 {const h=$("#heroCap"),st=$("#storyCap");if(h)h.textContent="Representative image · real photos coming soon";if(st)st.textContent="Representative image"}
 $("#homeGrid").innerHTML=homeList.map(mini).join("");crsl($("#homeCrsl"));
 $(".cmore .link").firstChild.textContent=P.length>HOME_MAX?`View all ${P.length} properties `:"View all properties ";
@@ -1301,7 +1320,7 @@ const NB={
   ["cart","Lifestyle and recreation",["Esteem Mall","Elements Mall","Hebbal Lake","Restaurants and cafés","Supermarkets","Fitness centres"]],
   ["bus","Connectivity",["Hebbal Flyover","Outer Ring Road","Bellary Road (NH 44)","Kempegowda International Airport corridor","BMTC and airport bus services","Nagawara, Sahakar Nagar and Amruthahalli"]]]
 };
-const nbHTML=id=>{const g=NB[id]||[];return g.length?`<div class="nbg">${g.map(([i,t,xs])=>`<div><h4>${ic(i)}${t}</h4><ul>${xs.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>`:""};
+const nbHTML=id=>{const g=NB[id]||[];return g.length?`<div class="nbg">${g.map(([i,t,xs])=>`<div><h4>${mi(i)}${t}</h4><ul>${xs.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>`:""};
 const locOf=p=>LOC.find(l=>l.name===p.name);
 const ltile=l=>{const n=P.filter(p=>p.name===l.name&&p.status!=="let").length;return `<a class="ltile" href="#loc-${l.id}"><img src="${ph(l.img)}" alt="${esc(l.name)}" loading="lazy"><div><b>${esc(l.name)}</b><span>${n} ${n===1?"home":"homes"} available or opening soon</span></div></a>`};
 $("#locList").innerHTML=LOC.map(ltile).join("");
@@ -1399,7 +1418,7 @@ function detail(p){
       <div data-tp="ov"><h3 style="font-size:24px">About this home</h3><p class="mute">${esc(p.about)}</p>
         <dl class="spec"><dt>Monthly rent</dt><dd>${p.rent==null?"Price on request":(p.fromPrice?"From ":"")+inr(p.rent)}</dd><dt>Security deposit</dt><dd>${esc(p.deposit)}</dd><dt>Availability</dt><dd>${avail(p)}</dd><dt>Property type</dt><dd>${p.type}</dd>${p.units?`<dt>Units</dt><dd>${esc(p.units)}</dd>`:""}<dt>Configuration</dt><dd>${p.bhk}</dd><dt>Area</dt><dd>${p.sqft?p.sqft.toLocaleString("en-IN")+" sq ft":"TBC"}</dd><dt>Bathrooms</dt><dd>${tbc(p.baths)}</dd><dt>Furnishing</dt><dd>${p.furn}</dd><dt>Parking</dt><dd>${tbc(p.parking)}</dd><dt>Rental</dt><dd>Direct from the owner</dd></dl>
         <p class="note">*Details marked TBC are being confirmed.</p>
-        <div class="amen">${p.amen.map(a=>`<span>${esc(a)}</span>`).join("")}</div></div>
+        ${p.amen.length?`<h4 class="amh">Highlights</h4><ul class="amen">${p.amen.map(a=>`<li>${mi(amIc(a),1)}${esc(a)}</li>`).join("")}</ul>`:""}</div>
       <div data-tp="ph" hidden>${galleryHTML(p)}</div>
       <div data-tp="lo" hidden><p class="mute" style="margin-top:0">${esc(p.addr||p.area)}.${p.near?" "+esc(p.near):""}${p.map?"":" The exact address is shared when you request a viewing."}</p>${nbHTML((locOf(p)||{}).id)}
         <div class="dacts" style="margin-top:14px"><a class="link gold" href="${maps}" target="_blank" rel="noopener">Open in Google Maps ${ic("arrow")}</a>${locOf(p)?`<a class="link gold" href="#loc-${locOf(p).id}">About ${esc(p.name)} ${ic("arrow")}</a>`:""}</div></div>
