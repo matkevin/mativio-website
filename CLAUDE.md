@@ -52,3 +52,4 @@ A static single-page site. `index.html` holds all the CSS, markup, data and vani
 | Verified property facts and business rules | `docs/property-data.md` |
 | Done / pending / known issues / dependencies | `docs/project-status.md` |
 | Future phases | `docs/product-roadmap.md` |
+| Blueprint for both sites (PRD, design system, architecture, database, security, code style, testing) | `docs/blueprint/` (same files in `mativio-next`; update both) |
