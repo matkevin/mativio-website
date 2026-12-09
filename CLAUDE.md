@@ -30,6 +30,7 @@ A static single-page site. `index.html` holds all the CSS, markup, data and vani
 - Use the CSS tokens (`--bg`, `--card`, `--ink`, `--mute`, `--accent`, `--btn`, `--btnInk`, `--fs-hero`, `--fs-h1`, `--fs-h2`, `--fs-badge`, `--hdr`, `--side`). Don't hard-code colours or font sizes.
 - Fonts: Cormorant Garamond for headings, DM Sans for body and UI. Always include a fallback (`"DM Sans",system-ui,sans-serif`, quoted).
 - After changing `P` or `LOC` (add, rename, reprice, change status), run `node tools/build-home-pages.mjs` and commit the generated files (`homes/`, `localities/`, `available/`, `sitemap.xml`, `robots.txt`, `qr/targets.json`). Re-run `tools/make-qr.py` only when `SITE` or the set of homes changes.
+- Listing photos are served from Supabase Storage (public bucket `site-assets`, Mumbai: `photos/<name>.jpg`) via `ph()` and `PHOTO_CDN`; a head script swaps any failed photo to the identical copy in `/assets/photos/`. Add or replace a photo in **both** places. Uploads need the secret key: do them from a session, never from site code.
 - Asset paths start at the site root (`/assets/...`; use `A()` for media paths in data) so the same page works at `/homes/<id>/`. Don't add a `<base>` tag: it breaks the inline SVG icons.
 - New statuses must be added to `ST`, the badge CSS, the `CTA` mapping and `tools/build-home-pages.mjs`.
 - Check both themes and widths 1440, 1024, 834, 390 and 320 before asking for review (`tools/audit/measure.py`).
